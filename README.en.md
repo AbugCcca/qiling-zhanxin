@@ -10,7 +10,7 @@
 
 </div>
 
-> The site interface is in Chinese. Every result clearly lists card names, positions and hexagrams, so you can screenshot it and ask any AI tool to translate or explain it.
+> The whole site switches between Chinese and English with one tap: use the **EN / 中文** button in the top-right corner. You can also open it in English directly with [`?lang=en`](https://abugccca.github.io/qiling-zhanxin/?lang=en).
 
 ---
 
@@ -130,6 +130,7 @@ Add these to the URL to open a section directly, handy for sharing:
 - **Front end only**: a single `index.html` holds all styles and scripts. No server, database or build step.
 - **Deterministic rules**: card draws use the browser's cryptographic RNG (`crypto.getRandomValues`); Liuren and Plum Blossom follow traditional rules, so results are reproducible and checkable.
 - **Privacy**: your questions and draw history stay in your own browser and are never uploaded.
+- **Bilingual**: one tap switches every label, card meaning and reading between Chinese and English, without losing your current draw; your choice is remembered. Add `?lang=en` or `?lang=zh` to a link to open it in a given language.
 - **Responsive**: works on phones, tablets and desktops; spreads scale to the screen.
 
 ### File layout

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>启灵占心</title>
-<meta name="claude:search" content="启灵占心是一个中文占卜网站，分塔罗、雷诺曼、六壬、梅花四个板块，各有一套配色。塔罗用经典韦特原画与十字、凯尔特十字等牌阵，蓝紫星夜；雷诺曼有 36 张手绘线描小牌、九宫格与大桌牌阵，深海蓝配银；六壬提供小六壬掌诀与大六壬天地盘四课三传，墨黑鎏金；梅花易数支持时间、数字、汉字起卦，宣纸梅红。">
+<meta name="claude:search" content="启灵占心是一个中英双语的占卜网站，右上角一键切换中文和英文。分塔罗、雷诺曼、六壬、梅花四个板块，各有一套配色。塔罗用经典韦特原画与十字、凯尔特十字等牌阵，蓝紫星夜；雷诺曼有 36 张手绘线描小牌、九宫格与大桌牌阵，深海蓝配银；六壬提供小六壬掌诀与大六壬天地盘四课三传，墨黑鎏金；梅花易数支持时间、数字、汉字起卦，宣纸梅红。Bilingual tarot, Lenormand and I Ching divination site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ button{cursor:pointer}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script>{const r={draw:['tarot','draw'],cards:['tarot','cards'],lenormand:['len','ldraw'],lcards:['len','lcards'],xlr:['east','xlr'],dlr:['east','dlr'],meihua:['east','mh'],east:['east','xlr']}[location.hash.slice(1)]||['tarot','draw'];document.documentElement.dataset.view=r[0];document.documentElement.dataset.sub=r[1]}</script>
+<script>window.LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='zh'){localStorage.setItem('qlzx-lang',q);return q}return localStorage.getItem('qlzx-lang')==='en'?'en':'zh'}catch(e){return'zh'}})();document.documentElement.lang=LANG==='en'?'en':'zh-CN';{const r={draw:['tarot','draw'],cards:['tarot','cards'],lenormand:['len','ldraw'],lcards:['len','lcards'],xlr:['east','xlr'],dlr:['east','dlr'],meihua:['east','mh'],east:['east','xlr']}[location.hash.slice(1)]||['tarot','draw'];document.documentElement.dataset.view=r[0];document.documentElement.dataset.sub=r[1]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,6 +41,11 @@ nav .wrap{display:flex;align-items:center;gap:clamp(8px,3vw,24px);padding:6px ma
 nav a{color:var(--ink);text-decoration:none;padding:10px 4px}
 nav a:hover,nav a[aria-current]{color:var(--gold)}
 .top a{font-family:var(--serif);font-size:17px}
+.langbtn{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:500}
+.langbtn:hover{border-color:var(--gold);color:var(--gold)}
+:root[lang=en] .east h1,:root[lang=en] .big,:root[lang=en] .mid .t1{font-family:var(--serif);font-weight:700}
+:root[lang=en] .big{font-size:clamp(40px,6vw,62px)}
+:root[lang=en] .mid .t1{font-size:clamp(18px,3vw,24px)}
 .subbar{border-top:1px solid var(--line)}
 .subbar .wrap{gap:6px;padding-block:0}
 .subbar a{font-size:15px;color:var(--mute);padding:11px 14px;border-bottom:2px solid transparent}
@@ -50,7 +55,7 @@ nav a:hover,nav a[aria-current]{color:var(--gold)}
 </style>
 <nav><div class="wrap top">
 <a class="logo" href="#draw"><img src="deco/crescent.webp" alt="" width="32" height="32">启灵占心</a>
-<a href="#draw" data-nav="tarot">塔罗</a><a href="#lenormand" data-nav="len">雷诺曼</a><a href="#xlr" data-nav="liuren">六壬</a><a href="#meihua" data-nav="meihua">梅花</a>
+<a data-en="Tarot" href="#draw" data-nav="tarot">塔罗</a><a data-en="Lenormand" href="#lenormand" data-nav="len">雷诺曼</a><a data-en="Liuren" href="#xlr" data-nav="liuren">六壬</a><a href="#meihua" data-nav="meihua" data-en="Plum Blossom">梅花</a><button id="langbtn" class="langbtn" type="button">EN</button>
 </div><div class="subbar" id="subbar"><div class="wrap" id="subw"></div></div></nav>
 
 <style>
@@ -103,14 +108,14 @@ textarea::placeholder{color:#7f78ad}
 <section id="draw" class="band hero t tp-draw">
 <div class="wrap hgrid">
  <div class="ask">
-  <div class="ttl"><h1>静下心来，<br>抽一张给自己的牌</h1><img src="deco/crescent.webp" alt="" width="120" height="120"></div>
-  <p class="lede">先在心里把问题想清楚，选好牌阵，再凭直觉从牌堆里抽牌。</p>
-  <label for="q">你的问题</label>
-  <textarea id="q" rows="2" maxlength="120" placeholder="例如：他最近对我是什么态度？"></textarea>
-  <div class="lab">牌阵</div>
-  <div id="spreads" class="chips" role="radiogroup" aria-label="选择牌阵"></div>
-  <label class="sw" for="rev"><input type="checkbox" id="rev" checked>包含逆位</label>
-  <div class="acts"><button id="shuffle" class="btn" type="button">洗牌</button><button id="reset" class="btn ghost" type="button">重新开始</button></div>
+  <div class="ttl"><h1 data-en="Quiet your mind,&lt;br&gt;draw a card for yourself">静下心来，<br>抽一张给自己的牌</h1><img src="deco/crescent.webp" alt="" width="120" height="120"></div>
+  <p data-en="Get clear on your question, choose a spread, then draw from the deck by intuition." class="lede">先在心里把问题想清楚，选好牌阵，再凭直觉从牌堆里抽牌。</p>
+  <label data-en="Your question" for="q">你的问题</label>
+  <textarea id="q" rows="2" maxlength="120" placeholder="例如：他最近对我是什么态度？" data-enp="e.g. How does he feel about me lately?"></textarea>
+  <div data-en="Spread" class="lab">牌阵</div>
+  <div id="spreads" class="chips" role="radiogroup" aria-label="选择牌阵" data-enal="Choose a spread"></div>
+  <label class="sw" for="rev"><input type="checkbox" id="rev" checked><span data-en="Include reversals">包含逆位</span></label>
+  <div class="acts"><button data-en="Shuffle" id="shuffle" class="btn" type="button">洗牌</button><button data-en="Start over" id="reset" class="btn ghost" type="button">重新开始</button></div>
  </div>
  <div class="table">
   <p id="hint" class="hint"></p>
@@ -148,9 +153,9 @@ textarea::placeholder{color:#7f78ad}
  <img class="moth" src="deco/luna-moth.webp" alt="" width="150" height="150">
  <h2 id="rtitle"></h2>
  <p id="rq" class="rq"></p>
- <div class="sum"><h3><img src="deco/polaris.webp" alt="" width="28" height="28">整体解读</h3><div id="sum"></div></div>
+ <div class="sum"><h3><img src="deco/polaris.webp" alt="" width="28" height="28"><span data-en="Overall reading">整体解读</span></h3><div id="sum"></div></div>
  <div id="rlist" class="rlist"></div>
- <div class="acts"><button id="copy" class="btn" type="button">复制解读</button><button id="again" class="btn ghost" type="button">再抽一次</button></div>
+ <div class="acts"><button data-en="Copy reading" id="copy" class="btn" type="button">复制解读</button><button data-en="Draw again" id="again" class="btn ghost" type="button">再抽一次</button></div>
  <p id="cnote" class="note" aria-live="polite"></p>
 </div>
 </section>
@@ -168,7 +173,7 @@ textarea::placeholder{color:#7f78ad}
 <div class="divider t tp-draw" aria-hidden="true"><img src="deco/moon-phases.webp" alt="" width="1000" height="333"></div>
 <section id="history" class="band hist t tp-draw">
 <div class="wrap">
- <div class="top"><h2>我的抽牌记录</h2><button id="clear" class="btn ghost" type="button">清空记录</button></div>
+ <div class="top"><h2 data-en="My readings">我的抽牌记录</h2><button data-en="Clear history" id="clear" class="btn ghost" type="button">清空记录</button></div>
  <ul id="hlist"></ul>
 </div>
 </section>
@@ -198,13 +203,13 @@ dialog .btn{background:#4d3bb0;border-color:#4d3bb0;color:#fff}
 </style>
 <section id="cards" class="band lib t tp-cards">
 <div class="wrap">
- <h2>牌义大全</h2>
- <p class="sub">78 张牌，点开查看正位和逆位的含义。</p>
- <div class="tools"><div id="tabs" class="tabs"></div><input id="qs" type="search" placeholder="搜牌名或关键词，如：爱情" aria-label="搜索牌义"></div>
+ <h2 data-en="Card meanings">牌义大全</h2>
+ <p data-en="78 cards. Tap one to see its upright and reversed meanings." class="sub">78 张牌，点开查看正位和逆位的含义。</p>
+ <div class="tools"><div id="tabs" class="tabs"></div><input id="qs" type="search" placeholder="搜牌名或关键词，如：爱情" aria-label="搜索牌义" data-enp="Search a name or keyword, e.g. love" data-enal="Search card meanings"></div>
  <div id="grid" class="grid"></div>
 </div>
 </section>
-<dialog id="dlg"><div class="dl"><div class="dc" id="dc"></div><div><h3 id="dn"></h3><p class="meta" id="dm"></p><h4>正位</h4><p class="kw" id="duk"></p><p id="du"></p><h4 class="r">逆位</h4><p class="kw" id="drk"></p><p id="dr"></p></div></div><div class="dx"><button id="dx" class="btn" type="button">关闭</button></div></dialog>
+<dialog id="dlg"><div class="dl"><div class="dc" id="dc"></div><div><h3 id="dn"></h3><p class="meta" id="dm"></p><h4 data-en="Upright">正位</h4><p class="kw" id="duk"></p><p id="du"></p><h4 data-en="Reversed" class="r">逆位</h4><p class="kw" id="drk"></p><p id="dr"></p></div></div><div class="dx"><button data-en="Close" id="dx" class="btn" type="button">关闭</button></div></dialog>
 
 <style>
 .about{background:linear-gradient(#15123880,#15123880),url(deco/star-tide.webp) center/cover #151238}
@@ -221,12 +226,12 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 </style>
 <section id="about" class="band about t tp-draw">
 <div class="wrap">
- <h2>怎么抽，怎么看</h2>
+ <h2 data-en="How to draw, how to read">怎么抽，怎么看</h2>
  <div class="steps">
-  <div><h3>问题要具体</h3><p>问“我该怎么推进和他的关系”比问“他爱不爱我”更有用。塔罗擅长给出方向和提醒，而不是简单的是或否。</p></div>
-  <div><h3>选合适的牌阵</h3><p>想要一个提醒就用单张；看事情的发展用过去·现在·未来；想知道对方怎么想，就用对方心意或关系发展。</p></div>
-  <div><h3>正位和逆位</h3><p>正位表示能量顺畅地表现出来；逆位通常是受阻、过度、内化或还没成熟，并不等于“坏”。</p></div>
-  <div><h3>同一个问题别反复抽</h3><p>第一次的结果最有参考价值。隔一段时间、事情有了变化再问，会更准确。</p></div>
+  <div><h3 data-en="Be specific">问题要具体</h3><p data-en="Asking “How should I move things forward with him?” is more useful than “Does he love me?” Tarot is better at direction and reminders than a flat yes or no.">问“我该怎么推进和他的关系”比问“他爱不爱我”更有用。塔罗擅长给出方向和提醒，而不是简单的是或否。</p></div>
+  <div><h3 data-en="Pick the right spread">选合适的牌阵</h3><p data-en="For a quick nudge, use Single guidance; to see how things unfold, use Flow of time; to know what someone thinks, use Heart triangle or Lovers’ pyramid.">想要一个提醒就用单张指引；看事情的发展用时间之流；想知道对方怎么想，就用心意三角或恋人金字塔。</p></div>
+  <div><h3 data-en="Upright and reversed">正位和逆位</h3><p data-en="Upright means the energy flows freely; reversed usually means blocked, excessive, turned inward or not yet ripe. It doesn’t simply mean “bad”.">正位表示能量顺畅地表现出来；逆位通常是受阻、过度、内化或还没成熟，并不等于“坏”。</p></div>
+  <div><h3 data-en="Don’t redraw the same question">同一个问题别反复抽</h3><p data-en="The first result is the most useful. Ask again after some time has passed or things have changed.">第一次的结果最有参考价值。隔一段时间、事情有了变化再问，会更准确。</p></div>
  </div>
 </div>
 </section>
@@ -254,20 +259,20 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <section id="lenormand" class="band lhero l lp-draw">
 <div class="wrap hgrid">
  <div class="ask">
-  <h1>雷诺曼，<span>把牌连成一句话</span></h1>
-  <p class="lede">36 张小牌，没有正逆位。相邻的牌会互相修饰，像词语一样拼出答案，适合问具体的人和事。</p>
-  <label for="lq">你的问题</label>
-  <textarea id="lq" rows="2" maxlength="120" placeholder="例如：这周的面试结果如何？"></textarea>
-  <div class="lab">牌阵</div>
-  <div id="lspreads" class="chips" role="radiogroup" aria-label="选择雷诺曼牌阵"></div>
-  <div class="lsel" id="lsigw"><label for="lsig">代表你的牌</label><select id="lsig"><option value="29">女人（29）</option><option value="28">男人（28）</option></select></div>
-  <div class="acts"><button id="lshuffle" class="btn" type="button">洗牌</button><button id="lreset" class="btn ghost" type="button">重新开始</button></div>
+  <h1 data-en="Lenormand: &lt;span&gt;cards that read like a sentence&lt;/span&gt;">雷诺曼，<span>把牌连成一句话</span></h1>
+  <p data-en="36 small cards with no reversals. Neighboring cards modify each other like words in a phrase, which makes them great for concrete people and events." class="lede">36 张小牌，没有正逆位。相邻的牌会互相修饰，像词语一样拼出答案，适合问具体的人和事。</p>
+  <label data-en="Your question" for="lq">你的问题</label>
+  <textarea id="lq" rows="2" maxlength="120" placeholder="例如：这周的面试结果如何？" data-enp="e.g. How will this week&#39;s interview go?"></textarea>
+  <div data-en="Spread" class="lab">牌阵</div>
+  <div id="lspreads" class="chips" role="radiogroup" aria-label="选择雷诺曼牌阵" data-enal="Choose a Lenormand spread"></div>
+  <div class="lsel" id="lsigw"><label data-en="Your card" for="lsig">代表你的牌</label><select id="lsig"><option data-en="Woman (29)" value="29">女人（29）</option><option data-en="Man (28)" value="28">男人（28）</option></select></div>
+  <div class="acts"><button data-en="Shuffle" id="lshuffle" class="btn" type="button">洗牌</button><button data-en="Start over" id="lreset" class="btn ghost" type="button">重新开始</button></div>
  </div>
  <div class="ltable lt">
   <svg class="stars" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#a9d4ff" stroke-opacity=".25" fill="none"><path d="M60 70L130 40 210 90 260 60M420 50l60 40 70-20M480 90l-10 70M40 420l70-30 50 40M470 430l60-40 40 30"/></g><g fill="#dbe9fb"><circle cx="60" cy="70" r="2"/><circle cx="130" cy="40" r="1.6"/><circle cx="210" cy="90" r="2.2"/><circle cx="260" cy="60" r="1.4"/><circle cx="420" cy="50" r="1.8"/><circle cx="480" cy="90" r="2.4"/><circle cx="550" cy="70" r="1.5"/><circle cx="470" cy="160" r="1.6"/><circle cx="40" cy="420" r="1.8"/><circle cx="110" cy="390" r="1.4"/><circle cx="160" cy="430" r="2"/><circle cx="470" cy="430" r="1.6"/><circle cx="530" cy="390" r="2.2"/><circle cx="570" cy="420" r="1.3"/></g></svg>
   <p id="lhint" class="hint"></p>
   <div id="lfan" class="fan"></div>
-  <button id="lgt" class="btn gtbtn" type="button" hidden>铺开 36 张大桌</button>
+  <button data-en="Lay out all 36 cards" id="lgt" class="btn gtbtn" type="button" hidden>铺开 36 张大桌</button>
   <div id="lslots" class="slots"></div>
  </div>
 </div>
@@ -294,22 +299,22 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <div class="wrap">
  <h2 id="ltitle"></h2>
  <p id="lrq" class="rq"></p>
- <div class="sum"><h3>整体解读</h3><div id="lsum"></div><ul class="pairs" id="lpairs"></ul></div>
+ <div class="sum"><h3 data-en="Overall reading">整体解读</h3><div id="lsum"></div><ul class="pairs" id="lpairs"></ul></div>
  <div id="llist" class="rlist"></div>
- <div class="acts"><button id="lcopy" class="btn" type="button">复制解读</button><button id="lagain" class="btn ghost" type="button">再抽一次</button></div>
+ <div class="acts"><button data-en="Copy reading" id="lcopy" class="btn" type="button">复制解读</button><button data-en="Draw again" id="lagain" class="btn ghost" type="button">再抽一次</button></div>
  <p id="lnote" class="note" aria-live="polite"></p>
 </div>
 </section>
 
 <section id="lcards" class="band lib l lp-cards">
 <div class="wrap">
- <h2>雷诺曼牌义</h2>
- <p class="sub">36 张牌，每张右上角是对应的扑克牌。点开查看含义。</p>
- <div class="tools"><input id="lqs" type="search" placeholder="搜牌名或关键词，如：消息" aria-label="搜索雷诺曼牌义"></div>
+ <h2 data-en="Lenormand meanings">雷诺曼牌义</h2>
+ <p data-en="36 cards, each with its playing-card inset in the top right corner. Tap one to see its meaning." class="sub">36 张牌，每张右上角是对应的扑克牌。点开查看含义。</p>
+ <div class="tools"><input id="lqs" type="search" placeholder="搜牌名或关键词，如：消息" aria-label="搜索雷诺曼牌义" data-enp="Search a name or keyword, e.g. news" data-enal="Search Lenormand meanings"></div>
  <div id="lgrid" class="grid"></div>
 </div>
 </section>
-<dialog id="ldlg"><div class="dl"><div class="dc" id="ldc"></div><div><h3 id="ldn"></h3><p class="meta" id="ldm"></p><h4>关键词</h4><p class="kw" id="ldk"></p><h4>含义</h4><p id="ldu"></p></div></div><div class="dx"><button id="ldx" class="btn" type="button">关闭</button></div></dialog>
+<dialog id="ldlg"><div class="dl"><div class="dc" id="ldc"></div><div><h3 id="ldn"></h3><p class="meta" id="ldm"></p><h4 data-en="Keywords">关键词</h4><p class="kw" id="ldk"></p><h4 data-en="Meaning">含义</h4><p id="ldu"></p></div></div><div class="dx"><button data-en="Close" id="ldx" class="btn" type="button">关闭</button></div></dialog>
 
 <style>
 :root[data-view=east]{--bg:#0f0d0b;--bg2:#1a1611;--line:#3d3122;--ink:#efe5cf;--mute:#b3a283;--gold:#d8ad55;--teal:#e0613f}
@@ -355,14 +360,14 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
  <div class="ehead"><svg class="plum" viewBox="0 0 300 220" aria-hidden="true"><g fill="none" stroke="#2a211b" stroke-linecap="round"><path d="M302 28C252 40 222 62 192 96S132 150 78 160" stroke-width="7"/><path d="M222 62c-12-18-8-36 4-48" stroke-width="3.2"/><path d="M162 118c-20-6-40 2-58-8" stroke-width="3"/><path d="M124 140c4 18 0 32-12 46" stroke-width="2.6"/><path d="M262 34c2 6-2 10-8 12" stroke-width="2.4"/><path d="M196 88c-6-10-12-20-20-26" stroke-width="2.2"/></g><g fill="#c0394b"><circle cx="226.0" cy="8.6" r="7.0"/><circle cx="219.0" cy="13.7" r="7.0"/><circle cx="221.7" cy="21.9" r="7.0"/><circle cx="230.3" cy="21.9" r="7.0"/><circle cx="233.0" cy="13.7" r="7.0"/></g><circle cx="226" cy="16" r="3.9" fill="#f3d27a"/><g fill="#b3283a"><circle cx="196.0" cy="83.6" r="8.0"/><circle cx="188.0" cy="89.4" r="8.0"/><circle cx="191.1" cy="98.8" r="8.0"/><circle cx="200.9" cy="98.8" r="8.0"/><circle cx="204.0" cy="89.4" r="8.0"/></g><circle cx="196" cy="92" r="4.4" fill="#f3d27a"/><g fill="#d9667a"><circle cx="104.0" cy="103.7" r="6.0"/><circle cx="98.0" cy="108.1" r="6.0"/><circle cx="100.3" cy="115.1" r="6.0"/><circle cx="107.7" cy="115.1" r="6.0"/><circle cx="110.0" cy="108.1" r="6.0"/></g><circle cx="104" cy="110" r="3.3" fill="#f3d27a"/><g fill="#c0394b"><circle cx="150.0" cy="118.7" r="7.0"/><circle cx="143.0" cy="123.7" r="7.0"/><circle cx="145.7" cy="131.9" r="7.0"/><circle cx="154.3" cy="131.9" r="7.0"/><circle cx="157.0" cy="123.7" r="7.0"/></g><circle cx="150" cy="126" r="3.9" fill="#f3d27a"/><g fill="#b3283a"><circle cx="80.0" cy="149.6" r="8.0"/><circle cx="72.0" cy="155.4" r="8.0"/><circle cx="75.1" cy="164.8" r="8.0"/><circle cx="84.9" cy="164.8" r="8.0"/><circle cx="88.0" cy="155.4" r="8.0"/></g><circle cx="80" cy="158" r="4.4" fill="#f3d27a"/><g fill="#d9667a"><circle cx="112.0" cy="180.8" r="5.0"/><circle cx="107.0" cy="184.4" r="5.0"/><circle cx="108.9" cy="190.2" r="5.0"/><circle cx="115.1" cy="190.2" r="5.0"/><circle cx="117.0" cy="184.4" r="5.0"/></g><circle cx="112" cy="186" r="2.8" fill="#f3d27a"/><g fill="#d9667a"><circle cx="254.0" cy="37.7" r="6.0"/><circle cx="248.0" cy="42.1" r="6.0"/><circle cx="250.3" cy="49.1" r="6.0"/><circle cx="257.7" cy="49.1" r="6.0"/><circle cx="260.0" cy="42.1" r="6.0"/></g><circle cx="254" cy="44" r="3.3" fill="#f3d27a"/><g fill="#c0394b"><circle cx="176.0" cy="55.3" r="4.5"/><circle cx="171.5" cy="58.5" r="4.5"/><circle cx="173.2" cy="63.8" r="4.5"/><circle cx="178.8" cy="63.8" r="4.5"/><circle cx="180.5" cy="58.5" r="4.5"/></g><circle cx="176" cy="60" r="2.5" fill="#f3d27a"/><circle cx="236" cy="30" r="3.6" fill="#b3283a"/><circle cx="132" cy="150" r="3.6" fill="#b3283a"/><circle cx="60" cy="166" r="3.6" fill="#b3283a"/><circle cx="214" cy="72" r="3.6" fill="#b3283a"/></svg><h1 id="eh1">六壬</h1>
  <p class="lede" id="elede">按起课的时间推算。小六壬掐指速断吉凶，大六壬排天地盘与四课三传。</p></div>
  <div class="ein">
-  <label for="et">起课时间<input type="datetime-local" id="et"></label>
-  <button class="btn ghost" id="enow" type="button">用现在的时间</button>
+  <label for="et"><span data-en="Casting time">起课时间</span><input type="datetime-local" id="et"></label>
+  <button data-en="Use current time" class="btn ghost" id="enow" type="button">用现在的时间</button>
  </div>
  <p class="lun" id="lun"></p>
 
  <div class="pane" id="p-xlr">
   <div class="two">
-   <div class="box"><svg class="palm" id="palm" viewBox="0 0 300 330" role="img" aria-label="小六壬掌诀"></svg></div>
+   <div class="box"><svg class="palm" id="palm" viewBox="0 0 300 330" role="img" aria-label="小六壬掌诀" data-enal="Xiao Liuren palm diagram"></svg></div>
    <div class="box" id="xres"></div>
   </div>
  </div>
@@ -400,11 +405,11 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
  <div class="pane" id="p-dlr" hidden>
   <div class="meta" id="dmeta"></div>
   <div class="two">
-   <div class="box"><p class="hd">天地盘</p><div class="pan" id="pan"></div><p class="note2">每格上方小字为天将，中间为天盘神，下方为地盘。红框是三传所在。</p></div>
+   <div class="box"><p data-en="Heaven and earth plates" class="hd">天地盘</p><div class="pan" id="pan"></div><p data-en="In each cell, the small top line is the heavenly general, the large character is the heaven plate and the bottom one is the earth plate. Red frames mark the three transmissions." class="note2">每格上方小字为天将，中间为天盘神，下方为地盘。红框是三传所在。</p></div>
    <div class="dl2">
-    <div class="box"><p class="hd">四课</p><div class="ke" id="ke"></div></div>
-    <div class="box"><p class="hd">三传</p><div class="cz" id="cz"></div></div>
-    <div class="box"><p class="hd">断语参考</p><div id="dduan"></div></div>
+    <div class="box"><p data-en="Four lessons" class="hd">四课</p><div class="ke" id="ke"></div></div>
+    <div class="box"><p data-en="Three transmissions" class="hd">三传</p><div class="cz" id="cz"></div></div>
+    <div class="box"><p data-en="Reading" class="hd">断语参考</p><div id="dduan"></div></div>
    </div>
   </div>
  </div>
@@ -427,9 +432,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
  <div class="pane" id="p-mh" hidden>
   <div class="box">
    <div class="mm" id="mm">
-    <button type="button" data-m="time" aria-pressed="true">时间起卦</button>
-    <button type="button" data-m="num" aria-pressed="false">数字起卦</button>
-    <button type="button" data-m="char" aria-pressed="false">汉字起卦</button>
+    <button data-en="By time" type="button" data-m="time" aria-pressed="true">时间起卦</button>
+    <button data-en="By numbers" type="button" data-m="num" aria-pressed="false">数字起卦</button>
+    <button data-en="By character" type="button" data-m="char" aria-pressed="false">汉字起卦</button>
    </div>
    <div id="mx" class="ein"></div>
    <p class="err" id="merr" aria-live="polite"></p>
@@ -443,8 +448,26 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 </div>
 </section>
 
-<footer>启灵占心 · 抽牌结果仅供娱乐与自我觉察，不能代替医疗、法律、财务等专业意见。</footer>
+<footer data-en="启灵占心 · Readings are for entertainment and self-reflection only, and are not a substitute for medical, legal, financial or other professional advice.">启灵占心 · 抽牌结果仅供娱乐与自我觉察，不能代替医疗、法律、财务等专业意见。</footer>
 
+<script>
+{
+const btn=document.getElementById('langbtn');
+function applyStatic(){
+ const en=window.LANG==='en';
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.zh===undefined)el.dataset.zh=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.zh});
+ document.querySelectorAll('[data-enp]').forEach(el=>{if(el.dataset.zhp===undefined)el.dataset.zhp=el.placeholder;el.placeholder=en?el.dataset.enp:el.dataset.zhp});
+ document.querySelectorAll('[data-enal]').forEach(el=>{if(el.dataset.zhal===undefined)el.dataset.zhal=el.getAttribute('aria-label')||'';el.setAttribute('aria-label',en?el.dataset.enal:el.dataset.zhal)});
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.title=en?'Qiling Zhanxin · Divination':'启灵占心';
+ btn.textContent=en?'中文':'EN';
+ btn.setAttribute('aria-label',en?'切换到中文':'Switch to English');
+}
+window.setLang=l=>{window.LANG=l;try{localStorage.setItem('qlzx-lang',l)}catch(e){}applyStatic();dispatchEvent(new Event('langchange'))};
+btn.addEventListener('click',()=>setLang(window.LANG==='en'?'zh':'en'));
+applyStatic();
+}
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -536,6 +559,94 @@ pents:[
 "务实、照顾、富足|过度操劳、失衡|既能打理好生活，又能照顾身边的人。|把自己忙坏了，或过度看重物质。",
 "成功、富有、稳健|贪婪、固执、物质至上|在事业和财务上稳健成功，值得信赖。|太看重钱或地位，变得固执。"]};
 
+const MAJ_EN=[
+"The Fool|new beginnings, adventure, freedom, innocence|recklessness, hesitation, avoiding risk|A new journey is opening up. Set your worries aside and set out with curiosity.|Acting on impulse, or holding back out of fear. Bring a little more realism to it.",
+"The Magician|creation, action, resources at hand|untapped talent, daydreaming, manipulation|You already have everything you need. Now is the time to act.|Lots of ideas, little follow-through. Also watch for people whose words and actions don't match.",
+"The High Priestess|intuition, secrets, stillness, inner wisdom|ignored intuition, hidden information, closed-off feelings|The answer isn't out there. Get quiet and listen to your intuition.|Something is being kept hidden, or you're holding back what you really feel.",
+"The Empress|abundance, nurturing, charm, pleasure|over-giving, dependence, blocked creativity|A time of being loved and cared for. Enjoy life and tend your relationships.|Caring for others so much that you neglect yourself, or feeling a sense of lack.",
+"The Emperor|order, control, stability, responsibility|domineering, rigidity, losing control|Build rules and structure, and steady the situation with reason.|Too much control or too little discipline; things can tip out of balance.",
+"The Hierophant|tradition, belief, guidance, commitment|breaking convention, dogma, clashing values|Proven methods, or advice from someone experienced, will help.|You don't want to be bound by rules. You can go your own way, but weigh the cost.",
+"The Lovers|love, choice, harmony, shared values|imbalance, wrong choice, discord|A sincere connection, or an important choice to make from the heart.|You're out of step with each other, or wavering between options.",
+"The Chariot|willpower, victory, momentum, self-discipline|lost direction, blocked, impatience|Hold your course with firm will and you'll break through resistance.|Pushing too hard, or unsure of the goal. Stop and recalibrate first.",
+"Strength|courage, gentle strength, patience, confidence|self-doubt, weakness, losing your temper|Soft power wins. Meet the problem with patience and gentleness.|Low confidence, or being pulled around by your emotions.",
+"The Hermit|solitude, reflection, seeking answers|isolation, withdrawal, avoiding people|Take some time alone and look inward for the answer.|Solitude has turned into isolation. Try reconnecting with people.",
+"Wheel of Fortune|turning point, cycles, opportunity, luck|bad luck, resisting change, repeating patterns|Things are turning. A new opportunity or twist is on its way.|A temporary low, or an old pattern repeating. Wait for the next turn.",
+"Justice|fairness, truth, cause and effect, decision|unfairness, avoiding responsibility, bias|Weigh it rationally and face it honestly; the outcome will be fair.|Judgment may be skewed, or someone is dodging responsibility.",
+"The Hanged Man|pause, new perspective, waiting, sacrifice|stalling, pointless sacrifice, stagnation|Pause and look from another angle, and you'll see a new answer.|You've been waiting with nothing to show for it. It's time to decide.",
+"Death|endings, transformation, turning the page, rebirth|resisting change, stagnation, can't let go|A chapter has ended. Let go of the old to make room for the new.|You're resisting a necessary change, so things can't move on.",
+"Temperance|balance, harmony, patience, moderation|imbalance, excess, rushing|Stay moderate and patient; gradual blending leads somewhere good.|Something is excessive or off balance. Find your rhythm again.",
+"The Devil|desire, bondage, obsession, temptation|breaking free, awakening, release|Beware of being bound by desire or obsession. See what's really controlling you.|You're becoming aware of the chains and slowly breaking free.",
+"The Tower|sudden change, collapse, revelation, awakening|disaster averted, inner change, fear of change|A sudden shake-up breaks old structures. It's jarring, but it brings out the truth.|The change is smaller or only inside you, or you're delaying the inevitable.",
+"The Star|hope, healing, inspiration, faith|disappointment, low faith, feeling lost|Calm after the storm. Keep hoping; things are getting better.|Hope feels out of sight for now, but the light hasn't gone out.",
+"The Moon|unease, illusion, the subconscious, confusion|fog lifting, truth emerging, releasing fear|The situation is murky. Don't let imagined fears drive your judgment.|The confusion is clearing and things are coming into focus.",
+"The Sun|joy, success, vitality, openness|brief setback, overoptimism, fading enthusiasm|Bright, warm energy. Things go smoothly and spirits are high.|The good is still there, just briefly clouded, or expectations are a little high.",
+"Judgement|awakening, calling, rebirth, reflection|self-doubt, refusing to reflect, missed timing|Review the past, make a clear-headed decision, and begin again.|Indecision, or dwelling on the past, keeps you from moving forward.",
+"The World|completion, fulfillment, integration, new journey|unfinished, one step short, delayed closure|A cycle completes. Collect the results and get ready for the next journey.|You're one step from done. Don't give up at the very end."];
+const MIN_EN={
+wands:[
+"inspiration, new opportunity, passion|delays, low drive|A new idea or opportunity appears. Ride the momentum.|You want to start but can't get going, or plans are postponed.",
+"planning, vision, decision|fear of the unknown, poor planning|Standing at the start, plan ahead and look far.|The comfort zone is too comfortable to leave.",
+"expansion, awaiting results, foresight|stalled progress, limited view|You've made your move and are waiting for a bigger return.|Progress is slower than expected. Adjust the plan.",
+"celebration, stability, harmony, belonging|instability, transition|A time worth celebrating; home and relationships are steady.|Not quite settled yet, so the celebration is postponed.",
+"competition, conflict, disagreement|avoiding conflict, inner friction|There's friction and rivalry, but it can push you forward.|Conflict is easing, or you're avoiding a conversation you need to have.",
+"victory, recognition, confidence|arrogance, lack of recognition|Your effort is recognized; good news is on the way.|Your results go unseen, or you care too much about others' opinions.",
+"standing firm, defense, conviction|overwhelmed, giving ground|Hold your position. You have the advantage.|The pressure makes you want to quit. Choose what's worth defending.",
+"speed, progress, news|delays, chaos, haste|Things move fast and news will arrive soon.|The rhythm is disrupted, or rushing causes mistakes.",
+"resilience, vigilance, the last hurdle|exhaustion, overly guarded|Tired as you are, you're near the finish. Hold on a little longer.|Your guard is up too high, or you truly need rest.",
+"burden, responsibility, pressure|putting it down, sharing the load|You've taken on so much that it's crushing you.|You're learning to let go or share the load.",
+"curiosity, exploration, exciting news|short-lived enthusiasm, bad news|Try something new with enthusiasm; exciting news may come.|Enthusiasm comes and goes, and plans lack follow-through.",
+"drive, adventure, action|recklessness, impatience, quitting halfway|Charging toward the goal with plenty of energy.|Too impulsive: a strong start and a weak finish.",
+"confidence, charisma, independence, warmth|jealousy, self-doubt, overbearing|Confident and magnetic, your glow draws people in.|Your confidence wavers, or you try to control everything emotionally.",
+"leadership, vision, boldness|domineering, impatience, unrealistic expectations|Lead with vision and boldness; you're suited to take charge.|Too forceful or impatient, which can push people away."],
+cups:[
+"new feelings, love, emotions flowing|suppressed feelings, emptiness|A new feeling or a deeper emotional bond is sprouting.|Feelings are held back, or your giving goes unanswered.",
+"mutual attraction, partnership, rapport|imbalance, misunderstanding, distance|Two-way attraction and understanding. You click.|The relationship is unbalanced and distance is growing.",
+"friendship, gatherings, celebration|overindulgence, cliques, a third party|Laughter with friends; enjoy the warmth of the group.|Too much partying, or undercurrents among people.",
+"apathy, discontent, missed chances|renewed interest, lifting out of a slump|Nothing appeals right now; you may be missing a kindness offered to you.|You're coming out of the slump and are open to new possibilities.",
+"loss, regret, sorrow|acceptance, healing|Grieving what's lost while forgetting what remains.|Slowly letting go of regret and seeing hope again.",
+"memories, innocence, old flames|stuck in the past, moving forward|Warm memories, or people from the past reappear.|Too nostalgic. It's time to look ahead.",
+"fantasy, too many options, daydreams|seeing reality, deciding|Many options, hard to tell real from wishful. Beware of one-sided hopes.|The illusion fades and you start choosing practically.",
+"walking away, seeking deeper meaning|afraid to leave, lingering|Leave what no longer satisfies you to find what you really want.|Wanting to go but unable to let go, you linger.",
+"wish fulfilled, satisfaction|greed, surface contentment|The \"wish card\": your wish comes true. Savor it.|Having it all yet unsatisfied, or the happiness is only on the surface.",
+"happiness, family, emotional fulfillment|rifts, unmet expectations|Emotional fulfillment; home and relationships feel warm.|A gap between ideal and reality. The relationship needs mending.",
+"a crush, romantic news, sensitivity|moodiness, immaturity|A sweet emotional signal; news that makes your heart flutter.|Mood swings, or feelings expressed a bit childishly.",
+"romance, pursuit, advances|unrealistic, fickle|Someone approaches with romance and sincerity.|Sweet words but unreliable; feelings come and go quickly.",
+"gentleness, empathy, emotional maturity|overemotional, oversensitive|Gentle and caring, you understand and look after others.|Easily overwhelmed by feelings. Take care of yourself first.",
+"emotional balance, tolerance, maturity|repressed feelings, coldness, manipulation|You handle feelings maturely, balancing head and heart.|Calm outside but bottled up inside, or using emotions to control others."],
+swords:[
+"clarity, truth, breakthrough|confusion, misjudgment|A clear mind that cuts straight to the truth.|Muddled thinking makes it easy to misjudge or misspeak.",
+"stalemate, hard choice, avoidance|information overload, indecision cracking, feelings surfacing|Blindfolded and unwilling to look, you keep putting off the decision.|You can't avoid it anymore. Face the facts and decide.",
+"heartbreak, pain, disappointment|healing, letting go|A painful experience. Allow yourself to grieve.|The wound is slowly healing.",
+"rest, recovery, pause|restlessness, burnout, ready to return|Stop and rest to restore your energy.|Rested enough to return, or you simply can't sit still.",
+"conflict, winning and losing, lose-lose|reconciliation, dropping the fight|Winning may cost you more. Ask whether it's worth it.|The conflict settles and both sides are open to making peace.",
+"transition, leaving trouble behind, moving on|stuck, unfinished business|Slowly leaving difficulty behind for calmer waters.|Wanting to leave but unable; old problems still hold you back.",
+"strategy, concealment, opportunism|confession, being found out|Someone is acting behind the scenes, or you need a bit of strategy.|A secret comes out, or a guilty conscience leads to confession.",
+"trapped, self-imposed limits, helplessness|release, seeing a way out|You feel trapped, but the bonds are mostly in your own thinking.|Loosening up and seeing a way out.",
+"anxiety, sleeplessness, worry|easing anxiety, reaching out|Worry keeps you up, but reality is often less bad than you fear.|Anxiety is easing and you're willing to talk to someone.",
+"endings, rock bottom, pain run its course|recovery, the worst is over|Rock bottom: the worst has happened, and it only gets better from here.|Slowly climbing out of the low.",
+"curiosity, observation, eagerness to learn|gossip, careless talk|Stay curious and alert. Observe and learn.|Speaking without thinking, or getting caught up in rumors.",
+"decisive, direct, quick action|impulsive, hurtful words|Act fast and decisively, straight to the core.|Too blunt in word and deed; it's easy to hurt people.",
+"independence, rationality, candor|coldness, sharp tongue|Clear-headed with firm boundaries, you speak honestly.|Too cold, with cutting words or keeping people at a distance.",
+"intellect, authority, fair judgment|ruthlessness, abuse of power|Judge by logic and principle; you're trustworthy.|Reason taken too far turns cold or controlling."],
+pents:[
+"new opportunity, wealth, tangible gain|missed chance, shaky foundation|A real, concrete opportunity appears. Grab it.|The chance may slip away, or the plan's base isn't solid.",
+"balance, multitasking, flexibility|imbalance, juggling too much|Juggling several things; stay flexible and you'll manage.|Too much to handle. Set your priorities.",
+"teamwork, skill, collaboration|poor coordination, low quality|Teamwork and expertise bring good results.|Collaboration is rocky, or the basics aren't solid.",
+"holding on, security, caution|stinginess, learning to let go|You want to keep what you have and play it safe.|Gripping too tight, or starting to let go.",
+"hardship, scarcity, exclusion|recovery, getting help|Times are hard, but help may be close. Don't be shy to ask.|The hardest stretch is passing.",
+"giving, generosity, reciprocity|unequal exchange, strings attached|Giving and receiving flow both ways: you help, or you're helped.|Uneven give-and-take. Beware of kindness with strings attached.",
+"patience, awaiting returns, assessment|impatience, effort without reward|You've worked long; be patient for the harvest.|Lots of effort, little return. Consider changing course.",
+"diligence, focus, mastery|sloppiness, lack of passion|Focus on honing your craft; steady effort pays off.|Repetition breeds burnout, or the work lacks care.",
+"independence, abundance, self-sufficiency|overwork, dependence|Your own effort has earned you comfort and freedom.|Materially fine but unfulfilled, or your independence is being tested.",
+"wealth, family, lasting stability|family tension, financial risk|Long-term stability and accumulation in both work and home.|Hidden worries in family or finances.",
+"learning, practicality, new plans|procrastination, impractical|Learn a new skill or start a plan, step by step.|The plan stays on paper with no execution.",
+"steady, reliable, methodical|stagnation, boredom, stubbornness|One step at a time: slow, but very steady.|Too cautious, to the point of standing still.",
+"practical, nurturing, abundant|overworked, out of balance|You run your life well and care for those around you.|Wearing yourself out, or valuing material things too much.",
+"success, wealth, steadiness|greed, stubbornness, materialism|Steady success in career and finances; dependable.|Too focused on money or status, and becoming rigid."]};
+const SUIT_EN={wands:['Wands','Fire','action, passion and career'],cups:['Cups','Water','feelings and relationships'],swords:['Swords','Air','thinking, communication and conflict'],pents:['Pentacles','Earth','money, work and daily life']};
+const RANK_EN=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
+const SP_EN={one:['Single guidance','One question, one answer',['Guidance']],three:['Flow of time','Past, present, future',['Past','Present','Future']],mind:['Heart triangle','Their thoughts, feelings and actions',['Their thoughts','Their feelings','Their actions']],pyramid:["Lovers' pyramid",'Both hearts and where it is heading',['Current state','Your thoughts','Their thoughts','Direction']],cross:['Cross','See the whole picture',['Present','Past','Future','Goal','Root']],choice:['Two choices','Where each path leads',['Present','Choice A','Outcome of A','Choice B','Outcome of B']],hex:['Hexagram','A full analysis of one question',['Past','Present','Future','Strategy','Surroundings','Inner self','Final outcome']],celtic:['Celtic Cross','The classic ten-card deep dive',['Present','Challenge','Root','Past','Goal','Near future','Self','Environment','Hopes and fears','Final outcome'],'Present · Challenge']};
+
 const SYM_M=['cliff','inf','pillars','venus','crown','key','heart','chariot','lion','lantern','wheel','scales','tri','rose','hourglass','chain','tower','star','moon','sun','wings','wreath'];
 const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
 const SUITS=[
@@ -545,11 +656,15 @@ const SUITS=[
  {k:'pents',f:'p',n:'星币',sym:'coin',col:'#a26f16',el:'土',area:'金钱、工作与现实生活'}];
 const RANKS=['王牌','二','三','四','五','六','七','八','九','十','侍从','骑士','王后','国王'];
 const COURT={11:'star',12:'wings',13:'moon',14:'crown'};
+const T=(z,e)=>window.LANG==='en'?e:z;
+const EN=()=>window.LANG==='en';
 const DECK=[];
-MAJ.forEach((s,i)=>{const [name,uk,rk,u,r]=s.split('|');DECK.push({id:DECK.length,name,img:'m'+String(i).padStart(2,'0'),arc:'major',num:i,top:ROMAN[i],sym:SYM_M[i],col:'#4d3bb0',uk,rk,u,r})});
-SUITS.forEach(su=>MIN[su.k].forEach((s,i)=>{const [uk,rk,u,r]=s.split('|');DECK.push({id:DECK.length,name:su.n+RANKS[i],img:su.f+String(i+1).padStart(2,'0'),arc:su.k,suit:su,num:i+1,top:RANKS[i],sym:su.sym,col:su.col,uk,rk,u,r})}));
+MAJ.forEach((s,i)=>{const [name,uk,rk,u,r]=s.split('|'),e=MAJ_EN[i].split('|');DECK.push({id:DECK.length,name,img:'m'+String(i).padStart(2,'0'),arc:'major',num:i,top:ROMAN[i],uk,rk,u,r,E:{name:e[0],uk:e[1],rk:e[2],u:e[3],r:e[4]}})});
+SUITS.forEach(su=>MIN[su.k].forEach((s,i)=>{const [uk,rk,u,r]=s.split('|'),e=MIN_EN[su.k][i].split('|');DECK.push({id:DECK.length,name:su.n+RANKS[i],img:su.f+String(i+1).padStart(2,'0'),arc:su.k,suit:su,num:i+1,top:RANKS[i],uk,rk,u,r,E:{name:RANK_EN[i]+' of '+SUIT_EN[su.k][0],uk:e[0],rk:e[1],u:e[2],r:e[3]}})}));
+const L=(c,f)=>EN()?c.E[f]:c[f];
+const SU=(su,f)=>EN()?SUIT_EN[su.k][{n:0,el:1,area:2}[f]]:su[f];
 
-const face=(c,lazy=true)=>`<img class="cf" src="cards/${c.img}.webp" alt="${c.name}" width="280" height="480"${lazy?' loading="lazy"':''}>`;
+const face=(c,lazy=true)=>`<img class="cf" src="cards/${c.img}.webp" alt="${L(c,'name')}" width="280" height="480"${lazy?' loading="lazy"':''}>`;
 const BACK='<svg viewBox="0 0 120 200"><use href="#back" width="120" height="200"/></svg>';
 
 const SPREADS=[
@@ -561,6 +676,8 @@ const SPREADS=[
  {k:'choice',n:'二选一',d:'两条路各自通向哪里',pos:['现状','选择 A','A 的结果','选择 B','B 的结果'],at:[[3,5],[2,3],[1,1],[4,3],[5,1]]},
  {k:'hex',n:'六芒星',d:'全面分析一个问题',pos:['过去','现在','未来','对策','周围环境','内心','最终结果'],at:[[3,1],[5,2],[5,5],[3,7],[1,5],[1,2],[3,4]]},
  {k:'celtic',n:'凯尔特十字',d:'最经典的十张深度牌阵',pos:['现状','挑战','根源','过去','目标','近期未来','自我','环境','希望与恐惧','最终结果'],at:[[3,4,'现状 · 挑战'],[3,4,'x'],[3,6],[1,4],[3,2],[5,4],[8,7],[8,5],[8,3],[8,1]]}];
+const SN=s=>T(s.n,SP_EN[s.k][0]),SD=s=>T(s.d,SP_EN[s.k][1]),SPOS=s=>EN()?SP_EN[s.k][2]:s.pos;
+const slotLabel=(s,i)=>{const a=s.at[i];return a[2]&&a[2]!=='x'?T(a[2],SP_EN[s.k][3]):SPOS(s)[i]};
 
 const FAN=24;
 let sp=SPREADS[4],order=[],picks=[],done=false;
@@ -568,18 +685,24 @@ const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n
 function shuffleDeck(){order=DECK.map(c=>c.id);for(let i=order.length-1;i>0;i--){const j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}}
 
 function renderSpreads(){
- $('#spreads').innerHTML=SPREADS.map(s=>`<button type="button" role="radio" aria-checked="${s===sp}" data-k="${s.k}">${s.n}<small>${s.pos.length} 张 · ${s.d}</small></button>`).join('');
+ $('#spreads').innerHTML=SPREADS.map(s=>`<button type="button" role="radio" aria-checked="${s===sp}" data-k="${s.k}">${SN(s)}<small>${s.pos.length} ${T('张','cards')} · ${SD(s)}</small></button>`).join('');
 }
+const fanLabel=i=>T(`抽第 ${i+1} 张牌`,`Draw card ${i+1}`);
 function renderFan(){
  const f=$('#fan');
  f.classList.add('gather');f.classList.remove('lock');
- f.innerHTML=Array.from({length:FAN},(_,i)=>`<button type="button" data-i="${i}" style="--a:${(-34+68*i/(FAN-1)).toFixed(2)}deg" aria-label="抽第 ${i+1} 张牌">${BACK}</button>`).join('');
+ f.innerHTML=Array.from({length:FAN},(_,i)=>`<button type="button" data-i="${i}" style="--a:${(-34+68*i/(FAN-1)).toFixed(2)}deg" aria-label="${fanLabel(i)}">${BACK}</button>`).join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('gather')));
 }
 function renderSlots(){
  const el=$('#slots');
- el.innerHTML=sp.pos.map((p,i)=>{const a=sp.at[i],x=a[2]==='x';return `<div class="slot${x?' x':''}" id="sl${i}" style="--x:${a[0]};--y:${a[1]}"><div class="fl"><div class="in"><div class="b">${i+1}</div><div class="f"></div></div></div><div class="pn">${esc(a[2]&&!x?a[2]:p)}</div></div>`}).join('');
+ el.innerHTML=sp.pos.map((p,i)=>{const a=sp.at[i],x=a[2]==='x';return `<div class="slot${x?' x':''}" id="sl${i}" style="--x:${a[0]};--y:${a[1]}"><div class="fl"><div class="in"><div class="b">${i+1}</div><div class="f"></div></div></div><div class="pn">${esc(slotLabel(sp,i))}</div></div>`}).join('');
  fit();
+}
+function relabel(){
+ sp.pos.forEach((p,i)=>{const s=$('#sl'+i);if(s)s.querySelector('.pn').textContent=slotLabel(sp,i)});
+ document.querySelectorAll('#fan button').forEach(b=>b.setAttribute('aria-label',fanLabel(+b.dataset.i)));
+ picks.forEach((p,i)=>{const im=document.querySelector('#sl'+i+' .f img');if(im)im.alt=L(p.c,'name')});
 }
 function fit(){
  const el=$('#slots');if(!el.clientWidth)return;const g=10,nc=Math.max(...sp.at.map(a=>a[0]))+1;
@@ -589,7 +712,7 @@ function fit(){
 }
 function hint(){
  const left=sp.pos.length-picks.length;
- $('#hint').innerHTML=left?`凭直觉点选牌堆里的牌，还需抽 <b>${left}</b> 张`:'牌已抽齐，正在为你解读…';
+ $('#hint').innerHTML=left?T(`凭直觉点选牌堆里的牌，还需抽 <b>${left}</b> 张`,`Tap cards by intuition: <b>${left}</b> more to draw`):T('牌已抽齐，正在为你解读…','All cards drawn. Reading them for you…');
 }
 function reset(){
  picks=[];done=false;shuffleDeck();renderFan();renderSlots();hint();
@@ -608,61 +731,71 @@ function pick(btn){
  if(picks.length===sp.pos.length){done=true;$('#fan').classList.add('lock');setTimeout(showReading,1100)}
 }
 
+const ori=p=>p.rv?T('逆位','reversed'):T('正位','upright');
 function summary(){
  const n=picks.length,maj=picks.filter(p=>p.c.arc=='major').length,rv=picks.filter(p=>p.rv).length;
- const m=p=>p.rv?p.c.r:p.c.u;
- if(n===1){const p=picks[0];return `这张${p.rv?'逆位的':'正位的'}「${p.c.name}」是给你的核心提示：${m(p)}${p.c.arc=='major'?'它是一张大阿卡纳，提醒的分量比较重，值得认真想一想。':'它属于'+p.c.suit.n+'牌，关注点在'+p.c.suit.area+'。'}`}
+ const m=p=>p.rv?L(p.c,'r'):L(p.c,'u'),nm=p=>L(p.c,'name');
+ if(n===1){const p=picks[0];return EN()
+  ?`This ${ori(p)} ${nm(p)} is your key message: ${m(p)} `+(p.c.arc=='major'?'As a Major Arcana card it carries extra weight, so give it some real thought.':`It belongs to the ${SU(p.c.suit,'n')}, so the focus is on ${SU(p.c.suit,'area')}.`)
+  :`这张${p.rv?'逆位的':'正位的'}「${nm(p)}」是给你的核心提示：${m(p)}${p.c.arc=='major'?'它是一张大阿卡纳，提醒的分量比较重，值得认真想一想。':'它属于'+p.c.suit.n+'牌，关注点在'+p.c.suit.area+'。'}`}
  const s=[];
- if(maj/n>=.5)s.push(`${n} 张牌里有 ${maj} 张大阿卡纳，这件事分量不轻，牵动的是比较大的课题或转折。`);
- else if(maj===0)s.push('这次没有出现大阿卡纳，事情更多取决于日常的选择和行动，主动权在你手里。');
- else s.push(`出现了 ${maj} 张大阿卡纳，其中有值得认真对待的关键点。`);
+ if(maj/n>=.5)s.push(T(`${n} 张牌里有 ${maj} 张大阿卡纳，这件事分量不轻，牵动的是比较大的课题或转折。`,`${maj} of the ${n} cards are Major Arcana: this matters, and it touches a bigger theme or turning point.`));
+ else if(maj===0)s.push(T('这次没有出现大阿卡纳，事情更多取决于日常的选择和行动，主动权在你手里。','No Major Arcana this time: the outcome depends more on everyday choices and actions, and the reins are in your hands.'));
+ else s.push(T(`出现了 ${maj} 张大阿卡纳，其中有值得认真对待的关键点。`,`${maj} Major Arcana card${maj>1?'s':''} appeared, marking key points worth taking seriously.`));
  const cnt={};picks.forEach(p=>{if(p.c.suit)cnt[p.c.suit.k]=(cnt[p.c.suit.k]||0)+1});
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
- if(top&&top[1]>=2){const su=SUITS.find(x=>x.k===top[0]);s.push(`${su.n}牌出现了 ${top[1]} 次，能量集中在${su.area}上。`)}
- if(rv===0)s.push('全部是正位，整体能量流动比较顺畅。');
- else if(rv/n>=.6)s.push(`有 ${rv} 张逆位，说明有不少卡住、内耗或还没想清楚的地方，先处理心里的阻滞再行动会更好。`);
- else s.push(`有 ${rv} 张逆位，提示其中一部分需要调整或耐心等待。`);
+ if(top&&top[1]>=2){const su=SUITS.find(x=>x.k===top[0]);s.push(T(`${su.n}牌出现了 ${top[1]} 次，能量集中在${su.area}上。`,`${SU(su,'n')} appear ${top[1]} times, so the energy centers on ${SU(su,'area')}.`))}
+ if(rv===0)s.push(T('全部是正位，整体能量流动比较顺畅。','All upright: the energy flows fairly smoothly.'));
+ else if(rv/n>=.6)s.push(T(`有 ${rv} 张逆位，说明有不少卡住、内耗或还没想清楚的地方，先处理心里的阻滞再行动会更好。`,`${rv} reversed cards point to blocks, inner friction or unresolved thoughts. Clear the inner obstacles before you act.`));
+ else s.push(T(`有 ${rv} 张逆位，提示其中一部分需要调整或耐心等待。`,`${rv} reversed card${rv>1?'s':''} suggest${rv>1?'':'s'} that part of this needs adjusting or patience.`));
  const last=picks[n-1];
- s.push(`最后一张「${last.c.name}」${last.rv?'逆位':'正位'}落在「${sp.pos[n-1]}」：${m(last)}`);
- return s.join('');
+ s.push(T(`最后一张「${nm(last)}」${ori(last)}落在「${SPOS(sp)[n-1]}」：${m(last)}`,`The last card, ${nm(last)} (${ori(last)}), falls in "${SPOS(sp)[n-1]}": ${m(last)}`));
+ return s.join(T('',' '));
+}
+function renderReading(){
+ const q=$('#q').value.trim();
+ $('#rtitle').textContent=T(SN(sp)+'的解读',SN(sp)+' reading');
+ $('#rq').textContent=q?T('你的问题：','Your question: ')+q:T('没有写下具体问题，这是给你此刻的整体提示。','No question written. Here is an overall message for this moment.');
+ $('#sum').textContent=summary();
+ $('#rlist').innerHTML=picks.map((p,i)=>`<article class="ri"><div class="mini ${p.rv?'rv':''}">${face(p.c)}</div><div><div class="pos">${esc(SPOS(sp)[i])}</div><h3>${L(p.c,'name')}<span class="tag ${p.rv?'r':''}">${p.rv?T('逆位','Reversed'):T('正位','Upright')}</span></h3><p class="kw">${p.rv?L(p.c,'rk'):L(p.c,'uk')}</p><p>${p.rv?L(p.c,'r'):L(p.c,'u')}</p></div></article>`).join('');
 }
 function showReading(){
- const q=$('#q').value.trim();
- $('#rtitle').textContent=sp.n+'的解读';
- $('#rq').textContent=q?'你的问题：'+q:'没有写下具体问题，这是给你此刻的整体提示。';
- $('#sum').textContent=summary();
- $('#rlist').innerHTML=picks.map((p,i)=>`<article class="ri"><div class="mini ${p.rv?'rv':''}">${face(p.c)}</div><div><div class="pos">${esc(sp.pos[i])}</div><h3>${p.c.name}<span class="tag ${p.rv?'r':''}">${p.rv?'逆位':'正位'}</span></h3><p class="kw">${p.rv?p.c.rk:p.c.uk}</p><p>${p.rv?p.c.r:p.c.u}</p></div></article>`).join('');
+ renderReading();
  $('#cnote').textContent='';
  $('#reading').hidden=false;
  $('#reading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- save(q);
+ save($('#q').value.trim());
 }
 
 const KEY='yuexia-tarot-history';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(q){
- const h=load();h.unshift({t:Date.now(),q,sp:sp.n,pos:sp.pos,cards:picks.map(p=>[p.c.id,p.rv?1:0])});
+ const h=load();h.unshift({t:Date.now(),q,k:sp.k,sp:sp.n,pos:sp.pos,cards:picks.map(p=>[p.c.id,p.rv?1:0])});
  try{localStorage.setItem(KEY,JSON.stringify(h.slice(0,20)))}catch(e){}
  renderHist();
 }
 function renderHist(){
  const h=load();
- $('#hlist').innerHTML=h.length?h.map(r=>`<li><time>${esc(new Date(r.t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} · ${esc(r.sp)}</time><div>${esc(r.q||'没有写问题')}</div><div class="cs">${(r.cards||[]).map((c,i)=>{const d=DECK[c[0]];return d?esc((r.pos&&r.pos[i]?r.pos[i]+'：':'')+d.name+(c[1]?'（逆）':'')):''}).join('　')}</div></li>`).join(''):'<li class="empty">还没有抽牌记录。抽完一次，结果会保存在这台设备的浏览器里。</li>';
+ $('#hlist').innerHTML=h.length?h.map(r=>{const s=SPREADS.find(x=>x.k===r.k),pos=s?SPOS(s):(r.pos||[]);return `<li><time>${esc(new Date(r.t).toLocaleString(T('zh-CN','en-US'),{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} · ${esc(s?SN(s):r.sp)}</time><div>${esc(r.q||T('没有写问题','No question'))}</div><div class="cs">${(r.cards||[]).map((c,i)=>{const d=DECK[c[0]];return d?esc((pos[i]?pos[i]+T('：',': '):'')+L(d,'name')+(c[1]?T('（逆）',' (R)'):'')):''}).join(T('　',' · '))}</div></li>`}).join(''):`<li class="empty">${T('还没有抽牌记录。抽完一次，结果会保存在这台设备的浏览器里。','No readings yet. Each reading is saved in this device\'s browser.')}</li>`;
 }
 
-const TABS=[['all','全部'],['major','大阿卡纳'],['wands','权杖'],['cups','圣杯'],['swords','宝剑'],['pents','星币']];
+const TABS=[['all','全部','All'],['major','大阿卡纳','Major Arcana'],['wands','权杖','Wands'],['cups','圣杯','Cups'],['swords','宝剑','Swords'],['pents','星币','Pentacles']];
 let tab='all';
-function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]===tab}">${T(t[1],t[2])}</button>`).join('')}
 function renderGrid(){
- const s=$('#qs').value.trim();
- const list=DECK.filter(c=>(tab==='all'||c.arc===tab)&&(!s||(c.name+c.uk+c.rk+c.u+c.r).includes(s)));
- $('#grid').innerHTML=list.length?list.map(c=>`<button type="button" data-id="${c.id}">${face(c)}</button>`).join(''):'<p class="empty">没有找到相关的牌，换个关键词试试。</p>';
+ const s=$('#qs').value.trim().toLowerCase();
+ const list=DECK.filter(c=>(tab==='all'||c.arc===tab)&&(!s||(c.name+c.uk+c.rk+c.u+c.r+Object.values(c.E).join(' ')).toLowerCase().includes(s)));
+ $('#grid').innerHTML=list.length?list.map(c=>`<button type="button" data-id="${c.id}">${face(c)}</button>`).join(''):`<p class="empty">${T('没有找到相关的牌，换个关键词试试。','No matching cards. Try another keyword.')}</p>`;
+}
+let openId=null;
+function fillCard(c){
+ $('#dc').innerHTML=face(c);
+ $('#dn').textContent=L(c,'name');
+ $('#dm').textContent=c.arc==='major'?T(`大阿卡纳 · 第 ${c.top} 号`,`Major Arcana · No. ${c.top}`):T(`${c.suit.n} · ${c.suit.el}元素 · 关于${c.suit.area}`,`${SU(c.suit,'n')} · ${SU(c.suit,'el')} · ${SU(c.suit,'area')}`);
+ $('#duk').textContent=L(c,'uk');$('#du').textContent=L(c,'u');$('#drk').textContent=L(c,'rk');$('#dr').textContent=L(c,'r');
 }
 function openCard(c){
- $('#dc').innerHTML=face(c);
- $('#dn').textContent=c.name;
- $('#dm').textContent=c.arc==='major'?`大阿卡纳 · 第 ${c.top} 号`:`${c.suit.n} · ${c.suit.el}元素 · 关于${c.suit.area}`;
- $('#duk').textContent=c.uk;$('#du').textContent=c.u;$('#drk').textContent=c.rk;$('#dr').textContent=c.r;
+ openId=c.id;fillCard(c);
  const d=$('#dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
 
@@ -673,9 +806,9 @@ $('#reset').addEventListener('click',()=>{$('#q').value='';reset()});
 $('#again').addEventListener('click',()=>{reset();$('#draw').scrollIntoView()});
 $('#copy').addEventListener('click',()=>{
  const q=$('#q').value.trim();
- const t=`【启灵占心 · 塔罗 · ${sp.n}】\n${q?'问题：'+q+'\n':''}\n`+picks.map((p,i)=>`${sp.pos[i]}：${p.c.name}（${p.rv?'逆位':'正位'}）\n${p.rv?p.c.rk:p.c.uk}\n${p.rv?p.c.r:p.c.u}`).join('\n\n')+`\n\n整体解读：${summary()}`;
- const n=$('#cnote');
- try{navigator.clipboard.writeText(t).then(()=>n.textContent='已复制，可以直接粘贴分享。',()=>n.textContent='复制失败，请长按文字手动复制。')}catch(e){n.textContent='复制失败，请长按文字手动复制。'}
+ const t=T(`【启灵占心 · 塔罗 · ${SN(sp)}】\n`,`[Qiling Zhanxin · Tarot · ${SN(sp)}]\n`)+(q?T('问题：','Question: ')+q+'\n':'')+'\n'+picks.map((p,i)=>`${SPOS(sp)[i]}${T('：',': ')}${L(p.c,'name')}${T('（','(')}${p.rv?T('逆位','reversed'):T('正位','upright')}${T('）',')')}\n${p.rv?L(p.c,'rk'):L(p.c,'uk')}\n${p.rv?L(p.c,'r'):L(p.c,'u')}`).join('\n\n')+'\n\n'+T('整体解读：','Overall reading: ')+summary();
+ const n=$('#cnote'),ok=T('已复制，可以直接粘贴分享。','Copied. Ready to paste and share.'),bad=T('复制失败，请长按文字手动复制。','Copy failed. Long-press the text to copy it manually.');
+ try{navigator.clipboard.writeText(t).then(()=>n.textContent=ok,()=>n.textContent=bad)}catch(e){n.textContent=bad}
 });
 $('#clear').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}renderHist()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderTabs();renderGrid()});
@@ -683,10 +816,16 @@ $('#qs').addEventListener('input',renderGrid);
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openCard(DECK[+b.dataset.id])});
 $('#dx').addEventListener('click',()=>{const d=$('#dlg');try{d.close()}catch(e){d.removeAttribute('open')}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'){try{e.target.close()}catch(x){}}});
+addEventListener('langchange',()=>{
+ renderSpreads();relabel();hint();renderHist();renderTabs();renderGrid();
+ if(!$('#reading').hidden)renderReading();
+ if($('#dlg').open&&openId!=null)fillCard(DECK[openId]);
+});
 
 renderSpreads();reset();renderHist();new ResizeObserver(fit).observe($('#slots'));
 const tb=$('.table'),tro=new ResizeObserver(()=>{if(tb.clientWidth)tb.classList.toggle('tall',tb.clientHeight>tb.clientWidth*1.2)});tro.observe(tb);renderTabs();renderGrid();
 }
+
 </script>
 <script>
 {
@@ -730,34 +869,84 @@ const LN=[
 ['锚','9♠','稳定、坚持、工作、安全','长期稳定，扎下根来，持之以恒。',1,'M50 30V86M42 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M36 40h28M20 64c2 14 14 22 30 22s28-8 30-22M20 64l-6 6M20 64l8 4M80 64l6 6M80 64l-8 4'],
 ['十字架','6♣','负担、责任、考验、宿命','必须承担的重量，也是让人成长的考验。',-1,'M44 12h12v22h20v12H56v44H44V46H24V34h20zM50 2v6M30 20l-4-4M70 20l4-4']].map((a,i)=>({id:i,no:i+1,name:a[0],pc:a[1],k:a[2],m:a[3],t:a[4],d:a[5],k0:a[2].split('、')[0]}));
 
+const BACK='<svg class="lc" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="7" fill="#14325a" stroke="#c9d8ea" stroke-width="1.5"/><rect x="6" y="6" width="88" height="138" rx="4" fill="none" stroke="#c9d8ea" stroke-width=".7"/><g fill="none" stroke="#a9d4ff" stroke-width="1" stroke-opacity=".7"><circle cx="50" cy="75" r="26"/><path d="M50 40v70M15 75h70M28 53l44 44M72 53L28 97"/></g><path d="M50 58l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" fill="#e8f1fb"/><g fill="#e8f1fb"><circle cx="20" cy="22" r="1.4"/><circle cx="80" cy="24" r="1.8"/><circle cx="22" cy="128" r="1.6"/><circle cx="80" cy="126" r="1.3"/></g></svg>';
+const T=(z,e)=>window.LANG==='en'?e:z;
+const EN=()=>window.LANG==='en';
+const LN_EN=[
+['Rider','news, visitors, speed, new developments','Good news or someone arriving; things will move quickly.'],
+['Clover','small luck, opportunity, brief, lighthearted','A little unexpected luck. The window is short, so seize it.'],
+['Ship','travel, distance, change, trade','A trip or reaching outward; things are on the move, leaving or arriving.'],
+['House','home, security, family, private space','Home and safety: a stable foundation and your own ground.'],
+['Tree','health, growth, roots, slow','Slow, long-term growth that needs patience; it also relates to physical health.'],
+['Clouds','confusion, uncertainty, doubt, variables','The situation is hazy. Don\'t jump to conclusions yet.'],
+['Snake','complication, detours, temptation, scheming','Things take a winding path; there may be complicated ties or schemes. Stay alert.'],
+['Coffin','ending, transformation, low mood, letting go','Something has run its course. Let it go so change can come.'],
+['Bouquet','gifts, compliments, joy, invitations','Surprises and goodwill: pleasant social moments and lovely things.'],
+['Scythe','sudden change, cutting, decisiveness, danger','A sudden event, or a decisive cut. Be especially careful.'],
+['Whip','conflict, repetition, intensity, exercise','Arguments or a recurring pattern; it can also mean physical activity and passion.'],
+['Birds','conversation, nerves, gossip, a pair','Lots of talking and chatter, with a touch of anxiety.'],
+['Child','new beginning, innocence, small matters, children','A small, fresh start: simple and lighthearted.'],
+['Fox','cunning, work, self-interest, falsehood','Watch for deception or hidden motives; it also stands for everyday work.'],
+['Bear','strength, finances, authority, protection','A powerful person or resource: capable, but possibly overbearing.'],
+['Stars','hope, guidance, dreams, clarity','Your direction becomes clear, and wishes are likely to come true.'],
+['Stork','change, moving, improvement, progress','Positive change and progress, perhaps a move or an upgrade.'],
+['Dog','friendship, loyalty, trust, support','A reliable friend or loyal supporter is right beside you.'],
+['Tower','institutions, solitude, authority, longevity','Companies, schools or government; also a call for solitude and boundaries.'],
+['Garden','the public, socializing, events, circles','Public places and crowds: social life and reputation.'],
+['Mountain','obstacles, delays, challenges, perseverance','An obstacle lies ahead. You can climb it, but progress will be slower.'],
+['Crossroads','choice, forks, many possibilities','A decision point: there\'s more than one way to go.'],
+['Mice','loss, anxiety, erosion, theft','Something is slowly wearing you down: stress, loss or worry.'],
+['Heart','love, affection, passion, reconciliation','Sincerity and love; a good sign for matters of the heart.'],
+['Ring','commitment, contract, relationship, cycles','An agreement, contract or steady relationship; a promise is coming.'],
+['Book','secrets, knowledge, study, the unknown','Hidden information or study; the answer hasn\'t been revealed yet.'],
+['Letter','documents, messages, the written word, notices','Letters, emails, documents or official notices.'],
+['Man','the man, the querent, a male figure','The male querent, or a man the querent cares about.'],
+['Woman','the woman, the querent, a female figure','The female querent, or a woman the querent cares about.'],
+['Lily','peace, maturity, virtue, elders','Calm and experience; also elders and family.'],
+['Sun','success, energy, optimism, warmth','A very lucky card: success, vitality and good spirits.'],
+['Moon','emotions, recognition, reputation, intuition','Feelings and reputation: your efforts will be seen and recognized.'],
+['Key','answers, solutions, certainty, importance','You\'ve found the way through, and this matters.'],
+['Fish','money, finances, business, flow','Money and business: resources are flowing and abundance is near.'],
+['Anchor','stability, perseverance, work, security','Long-term stability: put down roots and keep going.'],
+['Cross','burden, duty, trials, fate','A weight you must carry, and a test that helps you grow.']];
+LN.forEach((c,i)=>{const e=LN_EN[i];c.E={name:e[0],k:e[1],m:e[2],k0:e[1].split(', ')[0]}});
+const L=(c,f)=>EN()?c.E[f]:c[f];
+
 const red=s=>/[♥♦]/.test(s);
 function face(c){
- return `<svg class="lc" viewBox="0 0 100 150" role="img" aria-label="${c.name}"><rect x="1" y="1" width="98" height="148" rx="7" fill="#f2f6fb" stroke="#7fa3cf" stroke-width="1.5"/><rect x="5.5" y="5.5" width="89" height="139" rx="4" fill="none" stroke="#9db8db" stroke-width=".7"/><text x="10" y="19" font-size="11" fill="#1f4a80" font-family="Noto Serif SC,serif" font-weight="700">${c.no}</text><rect x="68" y="9" width="24" height="15" rx="3" fill="#fff" stroke="#b7cbe4" stroke-width=".7"/><text x="80" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="${red(c.pc)?'#b3283a':'#16263d'}">${c.pc}</text><g transform="translate(14 32) scale(.72)" fill="none" stroke="#1d3d6b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="${c.d}" fill="#c9dcf2" fill-opacity=".55"/></g><text x="50" y="136" text-anchor="middle" font-size="${c.name.length>3?11:13}" fill="#0b1d33" font-family="Noto Serif SC,serif" font-weight="700">${c.name}</text></svg>`;
+ const nm=L(c,'name'),fs=EN()?(nm.length>8?9.5:nm.length>5?11:12):(nm.length>3?11:13);
+ return `<svg class="lc" viewBox="0 0 100 150" role="img" aria-label="${nm}"><rect x="1" y="1" width="98" height="148" rx="7" fill="#f2f6fb" stroke="#7fa3cf" stroke-width="1.5"/><rect x="5.5" y="5.5" width="89" height="139" rx="4" fill="none" stroke="#9db8db" stroke-width=".7"/><text x="10" y="19" font-size="11" fill="#1f4a80" font-family="Noto Serif SC,serif" font-weight="700">${c.no}</text><rect x="68" y="9" width="24" height="15" rx="3" fill="#fff" stroke="#b7cbe4" stroke-width=".7"/><text x="80" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="${red(c.pc)?'#b3283a':'#16263d'}">${c.pc}</text><g transform="translate(14 32) scale(.72)" fill="none" stroke="#1d3d6b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="${c.d}" fill="#c9dcf2" fill-opacity=".55"/></g><text x="50" y="136" text-anchor="middle" font-size="${fs}" fill="#0b1d33" font-family="Noto Serif SC,serif" font-weight="700">${nm}</text></svg>`;
 }
-const BACK='<svg class="lc" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="7" fill="#14325a" stroke="#c9d8ea" stroke-width="1.5"/><rect x="6" y="6" width="88" height="138" rx="4" fill="none" stroke="#c9d8ea" stroke-width=".7"/><g fill="none" stroke="#a9d4ff" stroke-width="1" stroke-opacity=".7"><circle cx="50" cy="75" r="26"/><path d="M50 40v70M15 75h70M28 53l44 44M72 53L28 97"/></g><path d="M50 58l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" fill="#e8f1fb"/><g fill="#e8f1fb"><circle cx="20" cy="22" r="1.4"/><circle cx="80" cy="24" r="1.8"/><circle cx="22" cy="128" r="1.6"/><circle cx="80" cy="126" r="1.3"/></g></svg>';
 
 const SP=[
- {k:'one',n:'单张讯息',d:'今天想知道的一件事',pos:['讯息'],at:[[1,1]]},
- {k:'three',n:'三张一句话',d:'主题、修饰、走向连成一句',pos:['主题','细节','走向'],at:[[1,1],[3,1],[5,1]]},
- {k:'five',n:'五张直线',d:'过去到未来的一条线',pos:['过去','过去的影响','现在','近期','结果'],at:[[1,1],[3,1],[5,1],[7,1],[9,1]]},
- {k:'nine',n:'九宫格',d:'中心牌被八张牌包围',pos:['过去的想法','意识层面','未来的想法','过去','核心','未来','过去的根基','潜意识','未来的根基'],at:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[1,5],[3,5],[5,5]]},
- {k:'gt',n:'大桌',d:'36 张全部铺开，看全局',pos:Array(36).fill(''),at:Array.from({length:36},(_,i)=>i<32?[(i%8)*2+1,Math.floor(i/8)*2+1]:[(i-32+2)*2+1,9])}];
+ {k:'one',n:'单张讯息',d:'今天想知道的一件事',pos:['讯息'],at:[[1,1]],E:['Single message','One thing you want to know today',['Message']]},
+ {k:'three',n:'三张一句话',d:'主题、修饰、走向连成一句',pos:['主题','细节','走向'],at:[[1,1],[3,1],[5,1]],E:['Three-card sentence','Subject, detail and direction in one line',['Subject','Detail','Direction']]},
+ {k:'five',n:'五张直线',d:'过去到未来的一条线',pos:['过去','过去的影响','现在','近期','结果'],at:[[1,1],[3,1],[5,1],[7,1],[9,1]],E:['Five-card line','A line from past to future',['Past','Past influence','Present','Near future','Outcome']]},
+ {k:'nine',n:'九宫格',d:'中心牌被八张牌包围',pos:['过去的想法','意识层面','未来的想法','过去','核心','未来','过去的根基','潜意识','未来的根基'],at:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[1,5],[3,5],[5,5]],E:['3×3 grid','A center card surrounded by eight',['Past thoughts','Conscious mind','Future thoughts','Past','Core','Future','Past foundation','Subconscious','Future foundation']]},
+ {k:'gt',n:'大桌',d:'36 张全部铺开，看全局',pos:Array(36).fill(''),at:Array.from({length:36},(_,i)=>i<32?[(i%8)*2+1,Math.floor(i/8)*2+1]:[(i-32+2)*2+1,9]),E:['Grand Tableau','All 36 cards for the big picture',Array(36).fill('')]}];
+const SN=s=>T(s.n,s.E[0]),SD=s=>T(s.d,s.E[1]),SPOS=s=>EN()?s.E[2]:s.pos;
 
 const FAN=18;
 let sp=SP[1],order=[],picks=[],done=false;
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 function shuffle(){order=LN.map(c=>c.id);for(let i=order.length-1;i>0;i--){const j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}}
-function chips(){$('#lspreads').innerHTML=SP.map(s=>`<button type="button" role="radio" aria-checked="${s===sp}" data-k="${s.k}">${s.n}<small>${s.pos.length} 张 · ${s.d}</small></button>`).join('');$('#lsigw').hidden=sp.k!=='gt'}
+function chips(){$('#lspreads').innerHTML=SP.map(s=>`<button type="button" role="radio" aria-checked="${s===sp}" data-k="${s.k}">${SN(s)}<small>${s.pos.length} ${T('张','cards')} · ${SD(s)}</small></button>`).join('');$('#lsigw').hidden=sp.k!=='gt'}
+const fanLabel=i=>T(`抽第 ${i+1} 张牌`,`Draw card ${i+1}`);
 function fan(){
  const f=$('#lfan'),gt=sp.k==='gt';
  f.hidden=gt;$('#lgt').hidden=!gt;$('#lgt').disabled=false;
  f.classList.add('gather');f.classList.remove('lock');
- f.innerHTML=Array.from({length:FAN},(_,i)=>`<button type="button" data-i="${i}" style="--a:${(-34+68*i/(FAN-1)).toFixed(2)}deg" aria-label="抽第 ${i+1} 张牌">${BACK}</button>`).join('');
+ f.innerHTML=Array.from({length:FAN},(_,i)=>`<button type="button" data-i="${i}" style="--a:${(-34+68*i/(FAN-1)).toFixed(2)}deg" aria-label="${fanLabel(i)}">${BACK}</button>`).join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('gather')));
 }
 function slots(){
- $('#lslots').innerHTML=sp.pos.map((p,i)=>{const a=sp.at[i];return `<div class="slot" id="ls${i}" style="--x:${a[0]};--y:${a[1]}"><div class="fl"><div class="in"><div class="b">${sp.k==='gt'?'':i+1}</div><div class="f"></div></div></div><div class="pn">${esc(p)}</div></div>`}).join('');
+ $('#lslots').innerHTML=sp.pos.map((p,i)=>{const a=sp.at[i];return `<div class="slot" id="ls${i}" style="--x:${a[0]};--y:${a[1]}"><div class="fl"><div class="in"><div class="b">${sp.k==='gt'?'':i+1}</div><div class="f"></div></div></div><div class="pn">${esc(SPOS(sp)[i])}</div></div>`}).join('');
  fit();
+}
+function relabel(){
+ sp.pos.forEach((p,i)=>{const s=$('#ls'+i);if(s)s.querySelector('.pn').textContent=SPOS(sp)[i]});
+ picks.forEach((c,i)=>{const f=document.querySelector('#ls'+i+' .f');if(f&&f.innerHTML)f.innerHTML=face(c)});
+ document.querySelectorAll('#lfan button').forEach(b=>b.setAttribute('aria-label',fanLabel(+b.dataset.i)));
 }
 function fit(){
  const el=$('#lslots');if(!el.clientWidth)return;
@@ -768,7 +957,9 @@ function fit(){
 }
 function hint(){
  const left=sp.pos.length-picks.length;
- $('#lhint').innerHTML=sp.k==='gt'?(picks.length?'大桌已铺开，金框是代表你的牌，蓝框是它身边的牌':'点下面的按钮，把 36 张牌全部铺开'):left?`凭直觉点选牌堆里的牌，还需抽 <b>${left}</b> 张`:'牌已抽齐，正在为你解读…';
+ $('#lhint').innerHTML=sp.k==='gt'
+  ?(picks.length?T('大桌已铺开，金框是代表你的牌，蓝框是它身边的牌','The table is laid out: the gold frame is you, blue frames are the cards around you'):T('点下面的按钮，把 36 张牌全部铺开','Tap the button below to lay out all 36 cards'))
+  :left?T(`凭直觉点选牌堆里的牌，还需抽 <b>${left}</b> 张`,`Tap cards by intuition: <b>${left}</b> more to draw`):T('牌已抽齐，正在为你解读…','All cards drawn. Reading them for you…');
 }
 function reset(){picks=[];done=false;shuffle();fan();slots();hint();$('#lreading').hidden=true}
 function place(k,c,delay){
@@ -788,41 +979,54 @@ function spreadGT(){
  order.forEach((id,k)=>{picks.push(LN[id]);place(k,LN[id],120+k*35)});
  hint();setTimeout(show,120+36*35+800);
 }
-const tone=t=>t>0?['吉',''] :t<0?['需留意','r']:['中性','n'];
-const pair=(a,b)=>`<li><b>${a.name} + ${b.name}</b>：关于${b.k0}的${a.k0}</li>`;
-function show(){
- const q=$('#lq').value.trim(),n=picks.length;
- $('#ltitle').textContent=sp.n+'的解读';
- $('#lrq').textContent=q?'你的问题：'+q:'没有写下具体问题，这是给你此刻的整体讯息。';
+const tone=t=>t>0?[T('吉','Favorable'),'']:t<0?[T('需留意','Caution'),'r']:[T('中性','Neutral'),'n'];
+const pair=(a,b)=>`<li><b>${L(a,'name')} + ${L(b,'name')}</b>${T('：',': ')}${T(`关于${b.k0}的${a.k0}`,`${a.E.k0} about ${b.E.k0}`)}</li>`;
+let sigAt=-1;
+function renderReading(){
+ const q=$('#lq').value.trim(),n=picks.length,nm=c=>L(c,'name'),mm=c=>L(c,'m');
+ $('#ltitle').textContent=T(SN(sp)+'的解读',SN(sp)+' reading');
+ $('#lrq').textContent=q?T('你的问题：','Your question: ')+q:T('没有写下具体问题，这是给你此刻的整体讯息。','No question written. Here is an overall message for this moment.');
  const pos=picks.filter(c=>c.t>0).length,neg=picks.filter(c=>c.t<0).length;
- let s='',pairs=[],list=picks.map((c,i)=>[c,sp.pos[i]]);
+ let s='',pairs=[],list=picks.map((c,i)=>[c,SPOS(sp)[i]]);
  if(sp.k==='gt'){
   const sig=+$('#lsig').value-1,si=picks.findIndex(c=>c.id===sig),x=si<32?si%8:si-32+2,y=si<32?Math.floor(si/8):4;
   const near=[];picks.forEach((c,i)=>{const cx=i<32?i%8:i-32+2,cy=i<32?Math.floor(i/8):4;if(i!==si&&Math.abs(cx-x)<=1&&Math.abs(cy-y)<=1)near.push(i)});
+  document.querySelectorAll('#lslots .sig,#lslots .near').forEach(e=>e.classList.remove('sig','near'));
   $('#ls'+si).classList.add('sig');near.forEach(i=>$('#ls'+i).classList.add('near'));
-  const np=near.filter(i=>picks[i].t>0).length,nn=near.filter(i=>picks[i].t<0).length;
-  s=`代表你的「${picks[si].name}」落在第 ${y+1} 行第 ${x+1} 列。`+(y<=1?'位置靠上，说明这件事你想得多、心思重。':'位置靠下，说明这件事已经落到现实层面。')+(x<=2?'左边的牌多于右边，过去的影响还很大。':x>=5?'右边的牌不多，事情已经很快会有结果。':'')+`身边 ${near.length} 张牌里，${np} 张偏吉、${nn} 张需要留意，`+(np>nn?'整体环境在帮你。':np<nn?'眼下压力不小，先稳住自己。':'好坏参半，关键在你的选择。')+`最下面四张「${picks.slice(32).map(c=>c.name).join('、')}」是这件事的最终走向。`;
-  list=near.map(i=>[picks[i],'你身边的牌']).concat(picks.slice(32).map(c=>[c,'最终走向']));
+  const np=near.filter(i=>picks[i].t>0).length,nn=near.filter(i=>picks[i].t<0).length,last4=picks.slice(32).map(nm);
+  s=EN()
+   ?`Your ${nm(picks[si])} card lands in row ${y+1}, column ${x+1}. `+(y<=1?'Placed high: you\'re thinking about this a lot. ':'Placed low: the matter has already landed in real life. ')+(x<=2?'More cards lie to its left than its right, so the past still weighs heavily. ':x>=5?'Few cards lie to its right, so results will come soon. ':'')+`Of the ${near.length} cards around you, ${np} ${np===1?'leans':'lean'} favorable and ${nn} ${nn===1?'calls':'call'} for caution, `+(np>nn?'so your surroundings are on your side. ':np<nn?'so the pressure is real right now. Steady yourself first. ':'a mix of good and bad: the key is your choice. ')+`The bottom four cards, ${last4.join(', ')}, show where this is finally headed.`
+   :`代表你的「${nm(picks[si])}」落在第 ${y+1} 行第 ${x+1} 列。`+(y<=1?'位置靠上，说明这件事你想得多、心思重。':'位置靠下，说明这件事已经落到现实层面。')+(x<=2?'左边的牌多于右边，过去的影响还很大。':x>=5?'右边的牌不多，事情已经很快会有结果。':'')+`身边 ${near.length} 张牌里，${np} 张偏吉、${nn} 张需要留意，`+(np>nn?'整体环境在帮你。':np<nn?'眼下压力不小，先稳住自己。':'好坏参半，关键在你的选择。')+`最下面四张「${last4.join('、')}」是这件事的最终走向。`;
+  list=near.map(i=>[picks[i],T('你身边的牌','Next to you')]).concat(picks.slice(32).map(c=>[c,T('最终走向','Final direction')]));
   for(let i=0;i<3;i++)pairs.push(pair(picks[32+i],picks[33+i]));
  }else if(n===1){
-  const c=picks[0];s=`「${c.name}」给你的讯息是：${c.m}`;
+  const c=picks[0];s=T(`「${nm(c)}」给你的讯息是：${mm(c)}`,`${nm(c)} brings you this message: ${mm(c)}`);
  }else{
-  const mid=picks[Math.floor(n/2)];
-  s=`${n} 张牌里 ${pos} 张偏吉、${neg} 张需要留意，`+(pos>neg?'整体走向是积极的。':pos<neg?'过程中阻力不少，要多一些耐心和防备。':'吉凶参半，结果取决于你怎么做。')+(sp.k==='nine'?`中心牌「${mid.name}」是整件事的核心：${mid.m}`:`中间的「${mid.name}」是关键：${mid.m}`)+(n>=3&&sp.k!=='nine'?`最后的「${picks[n-1].name}」指向结果：${picks[n-1].m}`:'');
-  const seq=sp.k==='nine'?[[0,1],[1,2],[3,4],[4,5],[6,7],[7,8]]:picks.slice(1).map((_,i)=>[i,i+1]);
+  const mid=picks[Math.floor(n/2)],nine=sp.k==='nine',last=picks[n-1];
+  s=EN()
+   ?`Of the ${n} cards, ${pos} ${pos===1?'leans':'lean'} favorable and ${neg} ${neg===1?'calls':'call'} for caution, `+(pos>neg?'so the overall direction is positive. ':pos<neg?'so expect resistance along the way; be patient and careful. ':'so it\'s evenly balanced and the result depends on what you do. ')+(nine?`The center card, ${nm(mid)}, is the core of the matter: ${mm(mid)}`:`The middle card, ${nm(mid)}, is the key: ${mm(mid)}`)+(n>=3&&!nine?` The last card, ${nm(last)}, points to the outcome: ${mm(last)}`:'')
+   :`${n} 张牌里 ${pos} 张偏吉、${neg} 张需要留意，`+(pos>neg?'整体走向是积极的。':pos<neg?'过程中阻力不少，要多一些耐心和防备。':'吉凶参半，结果取决于你怎么做。')+(nine?`中心牌「${nm(mid)}」是整件事的核心：${mm(mid)}`:`中间的「${nm(mid)}」是关键：${mm(mid)}`)+(n>=3&&!nine?`最后的「${nm(last)}」指向结果：${mm(last)}`:'');
+  const seq=nine?[[0,1],[1,2],[3,4],[4,5],[6,7],[7,8]]:picks.slice(1).map((_,i)=>[i,i+1]);
   pairs=seq.map(([a,b])=>pair(picks[a],picks[b]));
  }
  $('#lsum').textContent=s;
  $('#lpairs').innerHTML=pairs.join('');
- $('#llist').innerHTML=list.map(([c,p])=>{const tn=tone(c.t);return `<article class="ri"><div class="mini">${face(c)}</div><div><div class="pos">${esc(p)}</div><h3>${c.name}<span class="tag ${tn[1]}">${tn[0]}</span></h3><p class="kw">${c.k}</p><p>${c.m}</p></div></article>`}).join('');
+ $('#llist').innerHTML=list.map(([c,p])=>{const tn=tone(c.t);return `<article class="ri"><div class="mini">${face(c)}</div><div><div class="pos">${esc(p)}</div><h3>${nm(c)}<span class="tag ${tn[1]}">${tn[0]}</span></h3><p class="kw">${L(c,'k')}</p><p>${mm(c)}</p></div></article>`}).join('');
+}
+function show(){
+ renderReading();
  $('#lnote').textContent='';
  $('#lreading').hidden=false;
  $('#lreading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function grid(){
- const s=$('#lqs').value.trim();
- const l=LN.filter(c=>!s||(c.name+c.k+c.m+c.pc).includes(s));
- $('#lgrid').innerHTML=l.length?l.map(c=>`<button type="button" data-id="${c.id}">${face(c)}</button>`).join(''):'<p class="empty">没有找到相关的牌，换个关键词试试。</p>';
+ const s=$('#lqs').value.trim().toLowerCase();
+ const l=LN.filter(c=>!s||(c.name+c.k+c.m+c.pc+c.E.name+c.E.k+c.E.m).toLowerCase().includes(s));
+ $('#lgrid').innerHTML=l.length?l.map(c=>`<button type="button" data-id="${c.id}">${face(c)}</button>`).join(''):`<p class="empty">${T('没有找到相关的牌，换个关键词试试。','No matching cards. Try another keyword.')}</p>`;
+}
+let openId=null;
+function fillCard(c){
+ $('#ldc').innerHTML=face(c);$('#ldn').textContent=L(c,'name');$('#ldm').textContent=T(`第 ${c.no} 张 · 对应扑克 ${c.pc} · ${tone(c.t)[0]}`,`No. ${c.no} · playing card ${c.pc} · ${tone(c.t)[0]}`);$('#ldk').textContent=L(c,'k');$('#ldu').textContent=L(c,'m');
 }
 $('#lspreads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sp=SP.find(x=>x.k===b.dataset.k);chips();reset()});
 $('#lfan').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b)});
@@ -831,16 +1035,21 @@ $('#lshuffle').addEventListener('click',()=>{$('#lfan').classList.add('gather');
 $('#lreset').addEventListener('click',()=>{$('#lq').value='';reset()});
 $('#lagain').addEventListener('click',()=>{reset();$('#lenormand').scrollIntoView()});
 $('#lcopy').addEventListener('click',()=>{
- const t=`【启灵占心 · 雷诺曼 · ${sp.n}】\n${$('#lq').value.trim()?'问题：'+$('#lq').value.trim()+'\n':''}\n${$('#lsum').textContent}\n\n`+[...document.querySelectorAll('#llist .ri')].map(a=>a.innerText.replace(/\n+/g,' ')).join('\n')+'\n\n'+[...document.querySelectorAll('#lpairs li')].map(l=>l.textContent).join('\n');
- const n=$('#lnote');
- try{navigator.clipboard.writeText(t).then(()=>n.textContent='已复制，可以直接粘贴分享。',()=>n.textContent='复制失败，请长按文字手动复制。')}catch(e){n.textContent='复制失败，请长按文字手动复制。'}
+ const q=$('#lq').value.trim();
+ const t=T(`【启灵占心 · 雷诺曼 · ${SN(sp)}】\n`,`[Qiling Zhanxin · Lenormand · ${SN(sp)}]\n`)+(q?T('问题：','Question: ')+q+'\n':'')+`\n${$('#lsum').textContent}\n\n`+[...document.querySelectorAll('#llist .ri')].map(a=>a.innerText.replace(/\n+/g,' ')).join('\n')+'\n\n'+[...document.querySelectorAll('#lpairs li')].map(l=>l.textContent).join('\n');
+ const n=$('#lnote'),ok=T('已复制，可以直接粘贴分享。','Copied. Ready to paste and share.'),bad=T('复制失败，请长按文字手动复制。','Copy failed. Long-press the text to copy it manually.');
+ try{navigator.clipboard.writeText(t).then(()=>n.textContent=ok,()=>n.textContent=bad)}catch(e){n.textContent=bad}
 });
 $('#lqs').addEventListener('input',grid);
-$('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LN[+b.dataset.id];
- $('#ldc').innerHTML=face(c);$('#ldn').textContent=c.name;$('#ldm').textContent=`第 ${c.no} 张 · 对应扑克 ${c.pc} · ${tone(c.t)[0]}`;$('#ldk').textContent=c.k;$('#ldu').textContent=c.m;
+$('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LN[+b.dataset.id];openId=c.id;fillCard(c);
  const d=$('#ldlg');try{d.showModal()}catch(x){d.setAttribute('open','')}});
 $('#ldx').addEventListener('click',()=>{const d=$('#ldlg');try{d.close()}catch(x){d.removeAttribute('open')}});
 $('#ldlg').addEventListener('click',e=>{if(e.target.id==='ldlg'){try{e.target.close()}catch(x){}}});
+addEventListener('langchange',()=>{
+ chips();relabel();hint();grid();
+ if(!$('#lreading').hidden)renderReading();
+ if($('#ldlg').open&&openId!=null)fillCard(LN[openId]);
+});
 chips();reset();grid();
 new ResizeObserver(fit).observe($('#lslots'));
 }
@@ -853,23 +1062,24 @@ new ResizeObserver(fit).observe($('#lslots'));
 const $=s=>document.querySelector(s);
 const root=document.documentElement;
 const MAP={draw:['tarot','draw'],cards:['tarot','cards'],lenormand:['len','ldraw'],lcards:['len','lcards'],xlr:['east','xlr'],dlr:['east','dlr'],meihua:['east','mh'],east:['east','xlr']};
-const SUB={tarot:[['draw','抽牌占卜'],['cards','牌义大全']],len:[['lenormand','抽牌占卜'],['lcards','牌义大全']],liuren:[['xlr','小六壬'],['dlr','大六壬']],meihua:[]};
-function route(){
- const h=location.hash.slice(1);let r=MAP[h],anchor=null;
+const SUB={tarot:[['draw','抽牌占卜','Draw'],['cards','牌义大全','Card meanings']],len:[['lenormand','抽牌占卜','Draw'],['lcards','牌义大全','Card meanings']],liuren:[['xlr','小六壬','Xiao Liuren'],['dlr','大六壬','Da Liuren']],meihua:[]};
+function route(keep){
+ const en=window.LANG==='en',h=location.hash.slice(1);let r=MAP[h],anchor=null;
  if(!r){r=['tarot','draw'];if(h&&document.getElementById(h))anchor=h}
  const [view,sub]=r,top=view==='tarot'?'tarot':view==='len'?'len':sub==='mh'?'meihua':'liuren';
  root.dataset.view=view;root.dataset.sub=sub;
  document.querySelectorAll('nav [data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===top));
  const items=SUB[top];$('#subbar').hidden=!items.length;
- $('#subw').innerHTML=items.map(([k,t])=>`<a href="#${k}"${k===sub?' aria-current="page"':''}>${t}</a>`).join('');
+ $('#subw').innerHTML=items.map(([k,z,e])=>`<a href="#${k}"${k===sub?' aria-current="page"':''}>${en?e:z}</a>`).join('');
  if(view==='east'){
   ['xlr','dlr','mh'].forEach(p=>$('#p-'+p).hidden=p!==sub);
-  $('#eh1').textContent=top==='liuren'?'六壬':'梅花易数';
-  $('#elede').textContent=top==='liuren'?'按起课的时间推算。小六壬掐指速断吉凶，大六壬排天地盘与四课三传。':'以时间、数字或心中所想的字起卦，看本卦、互卦、变卦与体用生克。';
+  $('#eh1').textContent=top==='liuren'?(en?'Liuren':'六壬'):(en?'Plum Blossom Numerology':'梅花易数');
+  $('#elede').textContent=top==='liuren'?(en?'Calculated from the casting time. Xiao Liuren gives a quick verdict from a palm count; Da Liuren lays out the plates, four lessons and three transmissions.':'按起课的时间推算。小六壬掐指速断吉凶，大六壬排天地盘与四课三传。'):(en?'Cast by time, two numbers or a Chinese character on your mind, then read the primary, nuclear and changed hexagrams and the body–use relation.':'以时间、数字或心中所想的字起卦，看本卦、互卦、变卦与体用生克。');
  }
+ if(keep===true)return;
  if(anchor)document.getElementById(anchor).scrollIntoView();else window.scrollTo(0,0);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>route());route();
 
 const Z='子丑寅卯辰巳午未申酉戌亥',G='甲乙丙丁戊己庚辛壬癸';
 const WXN='木火土金水';
@@ -992,7 +1202,37 @@ const LQ={父母:'有长辈、文书或靠山支持，事情有依托，也主�
 const HN='乾坤屯蒙需讼师比小畜履泰否同人大有谦豫随蛊临观噬嗑贲剥复无妄大畜颐大过坎离咸恒遁大壮晋明夷家人睽蹇解损益夬姤萃升困井革鼎震艮渐归妹丰旅巽兑涣节中孚小过既济未济'.match(/小畜|大有|同人|噬嗑|无妄|大畜|大过|大壮|明夷|家人|归妹|中孚|小过|既济|未济|./g);
 const HM=['刚健进取，自强不息，时运正盛但忌过刚。','柔顺包容，厚德载物，宜配合他人、稳扎稳打。','万事开头难，起步多阻，宜积蓄力量、寻求帮助。','处在懵懂阶段，宜虚心求教、多学习。','时机未到，需要耐心等待，先备足条件。','容易起争执，宜退让和解，不宜硬碰。','需要组织与纪律，统筹众人方能成事。','亲近团结，宜结交可靠的人、互相帮助。','小有积蓄但力量尚弱，宜蓄势而非冒进。','如履虎尾，谨慎守礼可保平安。','天地交泰，上下通达，诸事顺利。','闭塞不通，宜守不宜进，等待转机。','志同道合，与人合作可成大事。','丰收富足，宜谦虚守成。','谦虚受益，低调做人反得助力。','愉悦安乐，宜提前准备，乐而不可过度。','顺势而为、随机应变，跟随正确的方向。','积弊已久，需要整顿革新、修复问题。','渐入佳境，机会来临，宜积极面对。','静观其变，先看清全局再行动。','有阻碍需咬断，果断处理纠纷与障碍。','修饰美化，重外表也要重内在。','逐渐剥落衰退，宜守不宜进，保存实力。','一阳来复，事情回转，是重新开始的好时机。','不妄为、顺其自然，守正则无灾。','厚积薄发，宜进修、储备实力。','注意养护身心，谨言慎食，自养养人。','负担过重，非常之时需非常手段。','重重险阻，保持信念，以诚心渡过难关。','光明依附，宜依靠正道与贵人，热情而不可浮躁。','心灵感应、相互吸引，是感情之卦。','持之以恒，长久稳定，贵在坚持。','宜退避隐藏、暂避锋芒，保全自身。','声势强盛，但忌恃强冒进。','步步高升，光明前进，进展顺利。','光明受损，宜韬光养晦、忍耐待时。','家庭和睦，各守其位，重内部经营。','意见相左，宜求同存异。','行路艰难，宜止步反省、寻求助力。','困难化解，压力释放，宜及时行动。','先舍后得，减少不必要的消耗。','得到增益和帮助，宜积极进取。','决断之时，当断则断，但要讲方法。','不期而遇，有邂逅之象，需防诱惑。','人才聚集、汇聚资源，宜团结众人。','稳步上升，循序渐进，前景向好。','处境困窘，坚守信念，少说多做。','源源不断，宜修身积累、服务他人。','变革更新，除旧布新，时机已到。','鼎新立业，稳定新局，有贵人相助。','突来震动，保持镇定，有惊无险。','适可而止，静下来反思，不宜妄动。','循序渐进，水到渠成，利感情婚嫁。','名分或时机不对，宜慎重行事。','盛大丰盈，处于高峰，需防盛极而衰。','漂泊在外，处境不稳，宜谨慎低调。','顺从渗透，柔和沟通，宜循序推进。','喜悦和乐，沟通顺畅，人缘好。','人心涣散，需要重新凝聚。','节制有度，量入为出，适可而止。','诚信为本，以诚待人可获信任。','小事可为、大事不宜，宜谨小慎微。','事已成就，守成防变，警惕后患。','事情未完，仍有希望，需谨慎坚持。'];
 const TY={'用生体':'外部条件主动帮你，所求容易达成。','比和':'内外同心，进展顺利，多有助力。','体克用':'你能掌控局面，但需要主动出力才能成事。','体生用':'付出多、回报少，精力或钱财容易被消耗。','用克体':'外界压力大，阻碍较多，宜守不宜进。'};
-const hexName=(u,l)=>{const n=HEX[u+'-'+l];return {n,full:u===l?TRI[u][0]+'为'+TRI[u][1]:TRI[u][1]+TRI[l][1]+HN[n-1],m:HM[n-1]}};
+const EN=()=>window.LANG==='en';
+const T=(z,e)=>EN()?e:z;
+const ZP=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
+const WXE=['Wood','Fire','Earth','Metal','Water'];
+const zp=i=>EN()?`${Z[i]} (${ZP[i]})`:Z[i];
+const JQE={立春:'Start of Spring',雨水:'Rain Water',惊蛰:'Awakening of Insects',春分:'Spring Equinox',清明:'Clear and Bright',谷雨:'Grain Rain',立夏:'Start of Summer',小满:'Grain Buds',芒种:'Grain in Ear',夏至:'Summer Solstice',小暑:'Minor Heat',大暑:'Major Heat',立秋:'Start of Autumn',处暑:'End of Heat',白露:'White Dew',秋分:'Autumn Equinox',寒露:'Cold Dew',霜降:"Frost's Descent",立冬:'Start of Winter',小雪:'Minor Snow',大雪:'Major Snow',冬至:'Winter Solstice',小寒:'Minor Cold',大寒:'Major Cold'};
+const jq=n=>EN()?(JQE[n]||n):n;
+const XLR_EN=[
+ ['Da An','Great Peace','Favorable','Wood','East','Azure Dragon','Things are steady: what you seek can be achieved and home is at peace. Lost items are nearby, and the person you\'re waiting for hasn\'t set off yet. Keep your pace and advance steadily.'],
+ ['Liu Lian','Lingering','Unfavorable','Water','North','Black Tortoise','Things drag on and get tangled; progress is slow and murky. The person you\'re waiting for is late, and lost items are hard to find. Be patient and don\'t push.'],
+ ['Su Xi','Swift Joy','Favorable','Fire','South','Vermilion Bird','Good things arrive fast: news is on its way, and money and plans go smoothly. Act early; the sooner the better.'],
+ ['Chi Kou','Red Mouth','Unfavorable','Metal','West','White Tiger','Prone to arguments and disputes. Leave room in what you say, stay safe when out and about, and watch for troublemakers.'],
+ ['Xiao Ji','Small Fortune','Favorable','Water','North','Six Harmony','Modest gains and smooth dealings, with helpful people around; good news in love and partnerships.'],
+ ['Kong Wang','Emptiness','Unfavorable','Earth','Center','Hook Array','What you seek is hard to achieve; hopes may come to nothing and news may be false. Hold off and ask again another time.']];
+const YJE=['Shen Hou','Da Ji','Gong Cao','Tai Chong','Tian Gang','Tai Yi','Sheng Guang','Xiao Ji','Chuan Song','Cong Kui','He Kui','Deng Ming'];
+const GEN_EN={贵人:['Noble','Noble','support from a benefactor or elder'],螣蛇:['Soaring Snake','Snake','false alarms, strange shifts and unease'],朱雀:['Vermilion Bird','Bird','documents and news, but also quarrels'],六合:['Six Harmony','Harmony','harmony and deals, good for marriage and partnership'],勾陈:['Hook Array','Hook','disputes, entanglements and delays'],青龙:['Azure Dragon','Dragon','wealth and celebration, good for promotion'],天空:['Heavenly Void','Void','empty promises and wasted effort'],白虎:['White Tiger','Tiger','danger, illness and hard travel'],太常:['Grand Constancy','Constancy','food, clothing, banquets and festivities'],玄武:['Dark Warrior','Warrior','theft, loss and murky hidden matters'],太阴:['Grand Yin','Yin','quiet help, often from a woman'],天后:['Heavenly Empress','Empress','grace and protection, home and marriage']};
+const KT_EN={重审:'Lower overcomes upper: the matter starts from below. Hard at first, easier later; proceed carefully.',元首:'Upper overcomes lower: the matter starts from above, rightful and orderly. The initiative lies with those in charge.',知一:'One is chosen among several clashes: doubts call for a choice. Look close to home and pick the good.',涉害:'Several clashes overlap: many obstacles and twists, but persistence pays off.',遥克:'The clash is distant: it arrives gently, with more fright than real harm.',昂星:'No clash in the lessons: things are hidden and unclear. Wait and watch.',别责:'The lessons are incomplete: you\'ll need to rely on others and borrow strength.',八专:'Stem and branch share one place: inside and outside are one, with tangled ties. Beware of hidden change.',伏吟:'The plates don\'t move: things stall, waiting for motion in stillness. Hold rather than advance.',返吟:'The plates face each other: things flip back and forth. Watch for sudden reversals.'};
+const TIP={重审:'Chong Shen',元首:'Yuan Shou',知一:'Zhi Yi',比用:'Bi Yong',涉害:'She Hai',遥克:'Yao Ke',蒿矢:'Hao Shi',弹射:'Dan She',昂星:'Ang Xing',别责:'Bie Ze',八专:'Ba Zhuan',伏吟:'Fu Yin',返吟:'Fan Yin',无克:'no clash'};
+const tiName=t=>EN()?t.replace(/（/g,' (').replace(/）/g,')').replace(/[一-鿿]{2}/g,m=>TIP[m]||m):t;
+const LQ_EN={父母:['Parent','support from elders, documents or backers; the matter has something to lean on, but also brings toil.'],兄弟:['Sibling','competition or sharing among peers and more spending; cooperate rather than go it alone.'],子孙:['Offspring','relief and ease as worries lift; good for leisure, health and younger people.'],妻财:['Wealth','tangible gains and profit, but you have to work to claim them.'],官鬼:['Officer','pressure, rules or obstacles touching work and reputation; handle with care.']};
+const lqn=k=>EN()?LQ_EN[k][0]:k;
+const gname=(g,short)=>EN()?GEN_EN[g][short?1:0]:g;
+const gmean=g=>EN()?GEN_EN[g][2]:GM[g];
+const TRI_EN=[null,['Qian','Heaven'],['Dui','Lake'],['Li','Fire'],['Zhen','Thunder'],['Xun','Wind'],['Kan','Water'],['Gen','Mountain'],['Kun','Earth']];
+const HN_EN=['The Creative','The Receptive','Difficulty at the Beginning','Youthful Folly','Waiting','Conflict','The Army','Holding Together','Small Taming','Treading','Peace','Standstill','Fellowship','Great Possession','Modesty','Enthusiasm','Following','Work on the Decayed','Approach','Contemplation','Biting Through','Grace','Splitting Apart','Return','Innocence','Great Taming','Nourishment','Great Exceeding','The Abysmal','The Clinging','Influence','Duration','Retreat','Great Power','Progress','Darkening of the Light','The Family','Opposition','Obstruction','Deliverance','Decrease','Increase','Breakthrough','Coming to Meet','Gathering Together','Pushing Upward','Oppression','The Well','Revolution','The Cauldron','The Arousing','Keeping Still','Development','The Marrying Maiden','Abundance','The Wanderer','The Gentle','The Joyous','Dispersion','Limitation','Inner Truth','Small Exceeding','After Completion','Before Completion'];
+const HM_EN=['Strong and driven: keep striving. Momentum is at its peak, but don\'t be too rigid.','Gentle and accepting: support others and build steadily.','Beginnings are hard: gather strength and ask for help.','You\'re still learning the ropes: ask humbly and keep studying.','The time isn\'t right yet: wait patiently and get prepared.','Disputes come easily: give way and settle rather than clash.','It needs organization and discipline: coordinate people to succeed.','Closeness and unity: ally with reliable people and help each other.','Some reserves, but strength is still small: build up rather than rush.','Like treading on a tiger\'s tail: caution and courtesy keep you safe.','Heaven and earth meet: communication flows and things go well.','Blocked and stuck: hold rather than advance, and wait for a turn.','Like-minded people: working together achieves great things.','Great abundance: stay humble and preserve what you have.','Modesty brings benefit: keeping a low profile attracts help.','Joy and ease: prepare ahead, and enjoy without excess.','Go with the flow and adapt: follow the right direction.','Long-standing problems need fixing: reform and repair.','Things are improving and opportunity approaches: meet it actively.','Watch and observe: see the whole picture before you act.','Bite through the obstacle: deal with disputes decisively.','Polish and grace: value substance as well as appearance.','Gradual decline: hold rather than advance, and conserve your strength.','The turning point returns: a good moment to start again.','Don\'t act rashly: follow nature and stay upright to avoid trouble.','Great accumulation: study and build up your strength.','Nourish body and mind: mind your words and your diet.','The load is too heavy: extraordinary times call for extraordinary measures.','Danger upon danger: keep faith and get through it with sincerity.','Clinging to the light: rely on the right path and good people; be warm, not hasty.','Mutual attraction and resonance: a card of romance.','Persistence and lasting stability: consistency is the key.','Retreat and lie low: step out of the spotlight to protect yourself.','Great momentum, but don\'t charge ahead on strength alone.','Steady rise and bright progress: things move forward smoothly.','The light is dimmed: keep a low profile and wait patiently.','A harmonious household with everyone in their place: tend your inner circle.','Opposing views: seek common ground while respecting differences.','The road is hard: stop, reflect and seek help.','Difficulties dissolve and pressure lifts: act promptly.','Let go first to gain later: cut unnecessary drains.','Increase and support: push forward actively.','Time to decide: be decisive, but have a method.','An unexpected encounter: beware of temptation.','People and resources gather: unite the group.','Steady ascent: step by step, the outlook is good.','Hard-pressed: hold to your beliefs, talk less and do more.','An endless source: cultivate yourself and serve others.','Revolution and renewal: the time has come to clear out the old.','A new foundation: stabilize the new situation, with helpers at hand.','A sudden jolt: stay calm; it\'s more fright than harm.','Know when to stop: be still, reflect and don\'t act rashly.','Gradual progress: things fall into place; good for love and marriage.','The role or the timing isn\'t right: act with care.','Abundance at its peak: beware of decline after the high.','A traveler far from home on unstable ground: stay careful and low-key.','Gentle penetration: soft communication and steady progress.','Joy and delight: communication flows and people like you.','People are drifting apart: bring them back together.','Moderation and limits: live within your means and know when to stop.','Sincerity first: treat others honestly and earn their trust.','Small things are fine, big things are not: be careful with details.','Already accomplished: guard the gains and watch for later trouble.','Not finished yet, but there\'s still hope: stay careful and keep going.'];
+const TY_EN={'用生体':['Use feeds body','Very favorable','Outside conditions are working in your favor; what you seek comes easily.'],'比和':['Harmony','Favorable','Inside and outside agree; things go smoothly with plenty of support.'],'体克用':['Body controls use','Mildly favorable','You can control the situation, but you have to put in the effort.'],'体生用':['Body feeds use','Draining','You give a lot and get little back; energy or money drains away.'],'用克体':['Use overcomes body','Unfavorable','Heavy outside pressure and many obstacles; hold rather than advance.']};
+const tri=i=>EN()?TRI_EN[i][0]:TRI[i][0];
+const img=i=>EN()?TRI_EN[i][1]:TRI[i][1];
+const wx=i=>EN()?WXE[TRI[i][3]]:WXN[TRI[i][3]];
+const hexName=(u,l)=>{const n=HEX[u+'-'+l];return EN()?{n,full:`${HN_EN[n-1]} · ${u===l?TRI_EN[u][1]:TRI_EN[u][1]+' over '+TRI_EN[l][1]}`,m:HM_EN[n-1]}:{n,full:u===l?TRI[u][0]+'为'+TRI[u][1]:TRI[u][1]+TRI[l][1]+HN[n-1],m:HM[n-1]}};
 const pad=n=>String(n).padStart(2,'0');
 const toVal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const fromVal=v=>{const m=/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(v);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):new Date()};
@@ -1002,83 +1242,102 @@ let L=null,hz=0;
 const et=$('#et');et.value=toVal(new Date());
 
 function calc(){
- if(typeof Lunar==='undefined'){$('#lun').textContent='农历组件没有加载成功，请检查网络后刷新页面。';return}
+ if(typeof Lunar==='undefined'){$('#lun').textContent=T('农历组件没有加载成功，请检查网络后刷新页面。','The lunar calendar library failed to load. Check your connection and refresh.');return}
  const d=fromVal(et.value);L=Lunar.fromDate(d);hz=Z.indexOf(L.getTimeZhi());
- $('#lun').innerHTML=`<span>农历 <b>${L.getYearInGanZhi()}年 ${L.getMonthInChinese()}月${L.getDayInChinese()} ${L.getTimeZhi()}时</b></span><span>四柱 <b>${L.getYearInGanZhi()} ${L.getMonthInGanZhi()} ${L.getDayInGanZhiExact()} ${L.getTimeInGanZhi()}</b></span><span>节气 <b>${L.getPrevJieQi(true).getName()}后</b></span>`;
+ const pillars=`${L.getYearInGanZhi()} ${L.getMonthInGanZhi()} ${L.getDayInGanZhiExact()} ${L.getTimeInGanZhi()}`,mo=L.getMonth();
+ $('#lun').innerHTML=EN()
+  ?`<span>Lunar <b>${L.getYearInGanZhi()} year · ${mo<0?'leap ':''}month ${Math.abs(mo)} · day ${L.getDay()} · ${zp(hz)} hour</b></span><span>Four pillars <b>${pillars}</b></span><span>Solar term <b>after ${jq(L.getPrevJieQi(true).getName())}</b></span>`
+  :`<span>农历 <b>${L.getYearInGanZhi()}年 ${L.getMonthInChinese()}月${L.getDayInChinese()} ${L.getTimeZhi()}时</b></span><span>四柱 <b>${pillars}</b></span><span>节气 <b>${L.getPrevJieQi(true).getName()}后</b></span>`;
  xlr();dlr();mh();
 }
 
 function xlr(){
  const m=Math.abs(L.getMonth()),dd=L.getDay(),r=xiaoliuren(m,dd,hz),P=[[80,185],[80,80],[150,58],[220,80],[220,185],[150,185]];
- const tags={};['月','日','时'].forEach((t,i)=>{tags[r.steps[i]]=(tags[r.steps[i]]||'')+t});
- const fin=r.steps[2];
+ const tl=EN()?['M','D','H']:['月','日','时'],tags={};tl.forEach((t,i)=>{tags[r.steps[i]]=(tags[r.steps[i]]||'')+t});
+ const fin=r.steps[2],nm=i=>EN()?XLR_EN[i][0]:XLR[i].n,fs=EN()?12:17;
  $('#palm').innerHTML=`<rect x="36" y="210" width="228" height="112" rx="44" fill="#1f1912" stroke="#3d3122"/>`+
   [[80,34],[150,12],[220,34]].map(f=>`<rect x="${f[0]-34}" y="${f[1]}" width="68" height="${250-f[1]}" rx="34" fill="#1f1912" stroke="#3d3122"/><path d="M${f[0]-24} ${f[1]+90}h48M${f[0]-24} ${f[1]+150}h48" stroke="#3d3122"/>`).join('')+
-  P.map((p,i)=>{const on=i===fin,t=tags[i];return `<circle cx="${p[0]}" cy="${p[1]}" r="29" fill="${on?'#c8402a':'#14110d'}" stroke="${t?'#d8ad55':'#4a3c2a'}" stroke-width="${t?2.5:1.5}"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-family="Noto Serif SC,serif" fill="${on?'#fff':'#efe5cf'}">${XLR[i].n}</text>`+(t?`<rect x="${p[0]+14}" y="${p[1]-40}" width="${12+t.length*14}" height="22" rx="11" fill="#d8ad55"/><text x="${p[0]+20+t.length*7}" y="${p[1]-24}" text-anchor="middle" font-size="13" fill="#0f0d0b" font-weight="700">${t}</text>`:'')}).join('');
- const x=XLR[fin];
- $('#xres').innerHTML=`<div class="big">${x.n}<span class="jx ${x.j==='吉'?'ji':''}">${x.j}</span></div><div class="facts"><span>五行 <b>${x.wx}</b></span><span>方位 <b>${x.fw}</b></span><span>对应 <b>${x.sh}</b></span></div><p>${x.m}</p><ol class="steps2"><li>从大安起正月，数到农历 <b>${m} 月</b>，落在${XLR[r.steps[0]].n}</li><li>由此起初一，数到 <b>${dd} 日</b>，落在${XLR[r.steps[1]].n}</li><li>由此起子时，数到 <b>${L.getTimeZhi()}时</b>，落在${x.n}</li></ol>`;
+  P.map((p,i)=>{const on=i===fin,t=tags[i];return `<circle cx="${p[0]}" cy="${p[1]}" r="29" fill="${on?'#c8402a':'#14110d'}" stroke="${t?'#d8ad55':'#4a3c2a'}" stroke-width="${t?2.5:1.5}"/><text x="${p[0]}" y="${p[1]+(EN()?4:6)}" text-anchor="middle" font-size="${fs}" font-family="Noto Serif SC,serif" fill="${on?'#fff':'#efe5cf'}">${nm(i)}</text>`+(t?`<rect x="${p[0]+14}" y="${p[1]-40}" width="${12+t.length*14}" height="22" rx="11" fill="#d8ad55"/><text x="${p[0]+20+t.length*7}" y="${p[1]-24}" text-anchor="middle" font-size="13" fill="#0f0d0b" font-weight="700">${t}</text>`:'')}).join('');
+ const x=XLR[fin],e=XLR_EN[fin],ji=x.j==='吉';
+ $('#xres').innerHTML=EN()
+  ?`<div class="big">${e[0]}<span class="jx ${ji?'ji':''}">${e[2]}</span></div><div class="facts"><span><b>${e[1]}</b> (${x.n})</span><span>Element <b>${e[3]}</b></span><span>Direction <b>${e[4]}</b></span><span>Spirit <b>${e[5]}</b></span></div><p>${e[6]}</p><ol class="steps2"><li>Start from Da An as the 1st month and count to lunar <b>month ${m}</b>: it lands on ${XLR_EN[r.steps[0]][0]}.</li><li>From there as the 1st day, count to <b>day ${dd}</b>: it lands on ${XLR_EN[r.steps[1]][0]}.</li><li>From there as the Zi hour, count to the <b>${zp(hz)} hour</b>: it lands on ${e[0]}.</li></ol><p class="note2">M, D and H on the palm mark where the month, day and hour land.</p>`
+  :`<div class="big">${x.n}<span class="jx ${ji?'ji':''}">${x.j}</span></div><div class="facts"><span>五行 <b>${x.wx}</b></span><span>方位 <b>${x.fw}</b></span><span>对应 <b>${x.sh}</b></span></div><p>${x.m}</p><ol class="steps2"><li>从大安起正月，数到农历 <b>${m} 月</b>，落在${XLR[r.steps[0]].n}</li><li>由此起初一，数到 <b>${dd} 日</b>，落在${XLR[r.steps[1]].n}</li><li>由此起子时，数到 <b>${L.getTimeZhi()}时</b>，落在${x.n}</li></ol>`;
 }
 
 function dlr(){
  const g=G.indexOf(L.getDayGanExact()),dz=Z.indexOf(L.getDayZhiExact()),qi=L.getPrevQi().getName(),j=JIANG[qi];
  const r=daliuren(g,dz,hz,j),xk=L.getDayXunKongExact(),gen=z=>GEN[r.genOf(z)];
- $('#dmeta').innerHTML=`<span>日辰 <b>${G[g]}${Z[dz]}</b></span><span>占时 <b>${Z[hz]}</b></span><span>月将 <b>${Z[j]}（${YJ[j]}）</b> · ${qi}后</span><span><b>${r.night?'夜':'昼'}</b>贵 · 贵人${r.dir>0?'顺':'逆'}行</span><span>旬空 <b>${xk}</b></span>`;
+ $('#dmeta').innerHTML=EN()
+  ?`<span>Day <b>${G[g]}${Z[dz]}</b></span><span>Hour <b>${zp(hz)}</b></span><span>Monthly general <b>${Z[j]} (${YJE[j]})</b> · after ${jq(qi)}</span><span><b>${r.night?'Night':'Day'}</b> noble · runs ${r.dir>0?'forward':'backward'}</span><span>Void <b>${xk}</b></span>`
+  :`<span>日辰 <b>${G[g]}${Z[dz]}</b></span><span>占时 <b>${Z[hz]}</b></span><span>月将 <b>${Z[j]}（${YJ[j]}）</b> · ${qi}后</span><span><b>${r.night?'夜':'昼'}</b>贵 · 贵人${r.dir>0?'顺':'逆'}行</span><span>旬空 <b>${xk}</b></span>`;
  const POS=[[3,2],[3,1],[3,0],[2,0],[1,0],[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3]];
- $('#pan').innerHTML=POS.map((p,d)=>{const s=r.tp[d];return `<div class="pc${r.chuan.includes(s)?' hit':''}" style="grid-row:${p[0]+1};grid-column:${p[1]+1}"><span class="g">${GEN[r.genAt[d]]}</span><span class="s">${Z[s]}</span><span class="d">${Z[d]}</span></div>`}).join('')+`<div class="mid"><span class="t1">${r.ti.replace(/（.*）/,'')}</span><span class="t2">${G[g]}${Z[dz]}日 ${Z[j]}将加${Z[hz]}</span></div>`;
- $('#ke').innerHTML=[3,2,1,0].map(i=>{const k=r.k[i];return `<div><span class="g">${gen(k.up)}</span><span class="u">${Z[k.up]}</span><span class="l">${k.loG?G[g]:Z[k.lo]}</span><span class="r">${k.rel}</span><span class="n">${'一二三四'[i]}课</span></div>`}).join('');
- const lab=['初传','中传','末传'],ph=['事之起因','发展经过','最终结果'];
- $('#cz').innerHTML=r.chuan.map((z,i)=>{const lq=liuqin(g,z),gn=gen(z);return `<div><span class="p">${lab[i]}<br>${ph[i]}</span><span class="z">${Z[z]}</span><span class="x"><b>${lq} · ${gn}</b>${xk.includes(Z[z])?' · 旬空':''}<br><span>${GM[gn]}</span></span></div>`}).join('');
+ $('#pan').innerHTML=POS.map((p,d)=>{const s=r.tp[d];return `<div class="pc${r.chuan.includes(s)?' hit':''}" style="grid-row:${p[0]+1};grid-column:${p[1]+1}"><span class="g">${gname(GEN[r.genAt[d]],1)}</span><span class="s">${Z[s]}</span><span class="d">${Z[d]}</span></div>`}).join('')+`<div class="mid"><span class="t1">${tiName(r.ti.replace(/（.*）/,''))}</span><span class="t2">${EN()?`${G[g]}${Z[dz]} day · ${Z[j]} on ${Z[hz]}`:`${G[g]}${Z[dz]}日 ${Z[j]}将加${Z[hz]}`}</span></div>`;
+ const rel=k=>EN()?(k==='下克上'?'Lower beats upper':k==='上克下'?'Upper beats lower':''):k;
+ $('#ke').innerHTML=[3,2,1,0].map(i=>{const k=r.k[i];return `<div><span class="g">${gname(gen(k.up),1)}</span><span class="u">${Z[k.up]}</span><span class="l">${k.loG?G[g]:Z[k.lo]}</span><span class="r">${rel(k.rel)}</span><span class="n">${EN()?'Lesson '+(i+1):'一二三四'[i]+'课'}</span></div>`}).join('');
+ const lab=EN()?['Initial','Middle','Final']:['初传','中传','末传'],ph=EN()?['the cause','the process','the outcome']:['事之起因','发展经过','最终结果'];
+ $('#cz').innerHTML=r.chuan.map((z,i)=>{const lq=liuqin(g,z),gn=gen(z);return `<div><span class="p">${lab[i]}<br>${ph[i]}</span><span class="z">${Z[z]}</span><span class="x"><b>${lqn(lq)} · ${gname(gn)}</b>${xk.includes(Z[z])?T(' · 旬空',' · void'):''}<br><span>${gmean(gn)}</span></span></div>`}).join('');
  const key=Object.keys(KT).find(k=>r.ti.includes(k));
  const mo=r.chuan[2],chu=r.chuan[0],mlq=liuqin(g,mo);
- $('#dduan').innerHTML=`<p><b>${r.ti}</b>：${KT[key]}</p><p>末传为${mlq}：${LQ[mlq]}</p><p>末传乘${gen(mo)}：${GM[gen(mo)]}。</p>${xk.includes(Z[chu])?'<p>初传落旬空，事情起头虚而不实，消息可能有误。</p>':''}<p class="note2">九宗门取传与断语均为简化版本，适合入门参考；涉害等课取法各家略有不同。</p>`;
+ $('#dduan').innerHTML=EN()
+  ?`<p><b>${tiName(r.ti)}</b>: ${KT_EN[key]}</p><p>The final transmission is ${LQ_EN[mlq][0]}: ${LQ_EN[mlq][1]}</p><p>It carries the ${gname(gen(mo))}: ${gmean(gen(mo))}.</p>${xk.includes(Z[chu])?'<p>The initial transmission is void: the start may be hollow, and news may be unreliable.</p>':''}<p class="note2">The transmission rules and readings are simplified, meant as an introductory reference; schools differ on methods such as She Hai.</p>`
+  :`<p><b>${r.ti}</b>：${KT[key]}</p><p>末传为${mlq}：${LQ[mlq]}</p><p>末传乘${gen(mo)}：${GM[gen(mo)]}。</p>${xk.includes(Z[chu])?'<p>初传落旬空，事情起头虚而不实，消息可能有误。</p>':''}<p class="note2">九宗门取传与断语均为简化版本，适合入门参考；涉害等课取法各家略有不同。</p>`;
 }
 
 let mode='time';
+const mv={m1:'6',m2:'9',mc:'梅花'};
 function inputs(){
  const mx=$('#mx');
+ mx.querySelectorAll('input').forEach(i=>mv[i.id]=i.value);
  if(mode==='time')mx.innerHTML='';
- else if(mode==='num')mx.innerHTML='<label for="m1">第一个数<input id="m1" type="number" inputmode="numeric" min="1" value="6"></label><label for="m2">第二个数<input id="m2" type="number" inputmode="numeric" min="1" value="9"></label>';
- else mx.innerHTML='<label for="mc">写下心中所想的字<input id="mc" type="text" maxlength="10" value="梅花"></label>';
+ else if(mode==='num')mx.innerHTML=`<label for="m1">${T('第一个数','First number')}<input id="m1" type="number" inputmode="numeric" min="1" value="${esc(mv.m1)}"></label><label for="m2">${T('第二个数','Second number')}<input id="m2" type="number" inputmode="numeric" min="1" value="${esc(mv.m2)}"></label>`;
+ else mx.innerHTML=`<label for="mc">${T('写下心中所想的字','Chinese character(s) on your mind')}<input id="mc" type="text" maxlength="10" value="${esc(mv.mc)}"></label>`;
  mx.querySelectorAll('input').forEach(i=>i.addEventListener('input',mh));
 }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function hexSvg(lines,mark){
  return `<svg viewBox="0 0 100 116" aria-hidden="true">${lines.map((v,i)=>{const y=98-i*18,c=i===mark?'var(--hxm)':'var(--hxc)';return v?`<rect x="10" y="${y}" width="80" height="10" rx="1" style="fill:${c}"/>`:`<rect x="10" y="${y}" width="34" height="10" rx="1" style="fill:${c}"/><rect x="56" y="${y}" width="34" height="10" rx="1" style="fill:${c}"/>`}).join('')}</svg>`;
 }
 function mh(){
+ if(!L)return;
  const err=$('#merr');err.textContent='';
- const h=hz+1;let up,lo,mv,how;
+ const h=hz+1;let up,lo,mvl,how;
  if(mode==='time'){
   const y=Z.indexOf(L.getYearZhi())+1,m=Math.abs(L.getMonth()),d=L.getDay(),s=y+m+d;
-  up=s;lo=s+h;mv=s+h;
-  how=`年支${L.getYearZhi()}=${y}，农历${m}月，${d}日，${L.getTimeZhi()}时=${h}。上卦：(${y}+${m}+${d})=${s}，除8余${mod(s,8)}；下卦：加时数得${s+h}，除8余${mod(s+h,8)}；动爻：${s+h}除6余${mod(s+h,6)}。`;
+  up=s;lo=s+h;mvl=s+h;
+  how=T(`年支${L.getYearZhi()}=${y}，农历${m}月，${d}日，${L.getTimeZhi()}时=${h}。上卦：(${y}+${m}+${d})=${s}，除8余${mod(s,8)}；下卦：加时数得${s+h}，除8余${mod(s+h,8)}；动爻：${s+h}除6余${mod(s+h,6)}。`,
+   `Year branch ${zp(y-1)} = ${y}, lunar month ${m}, day ${d}, ${zp(hz)} hour = ${h}. Upper trigram: ${y}+${m}+${d} = ${s}, which leaves ${mod(s,8)} when divided by 8. Lower trigram: adding the hour gives ${s+h}, which leaves ${mod(s+h,8)} by 8. Moving line: ${s+h} divided by 6 leaves ${mod(s+h,6)}.`);
  }else if(mode==='num'){
   const a=parseInt($('#m1').value),b=parseInt($('#m2').value);
-  if(!(a>0&&b>0)){err.textContent='请输入两个正整数。';return}
-  up=a;lo=b;mv=a+b+h;
-  how=`上卦：${a}除8余${mod(a,8)}；下卦：${b}除8余${mod(b,8)}；动爻：${a}+${b}+时数${h}=${a+b+h}，除6余${mod(a+b+h,6)}。`;
+  if(!(a>0&&b>0)){err.textContent=T('请输入两个正整数。','Enter two positive whole numbers.');return}
+  up=a;lo=b;mvl=a+b+h;
+  how=T(`上卦：${a}除8余${mod(a,8)}；下卦：${b}除8余${mod(b,8)}；动爻：${a}+${b}+时数${h}=${a+b+h}，除6余${mod(a+b+h,6)}。`,
+   `Upper trigram: ${a} divided by 8 leaves ${mod(a,8)}. Lower trigram: ${b} divided by 8 leaves ${mod(b,8)}. Moving line: ${a}+${b}+hour ${h} = ${a+b+h}, which leaves ${mod(a+b+h,6)} when divided by 6.`);
  }else{
   const t=Array.from($('#mc').value.replace(/\s/g,''));
-  if(!t.length){err.textContent='请写下至少一个字。';return}
+  if(!t.length){err.textContent=T('请写下至少一个字。','Write at least one character.');return}
   const CN=window.cnchar&&(window.cnchar.stroke?window.cnchar:window.cnchar.default);
-  if(!CN){err.textContent='笔画组件没有加载成功，请检查网络后刷新。';return}
+  if(!CN){err.textContent=T('笔画组件没有加载成功，请检查网络后刷新。','The stroke library failed to load. Check your connection and refresh.');return}
   const st=t.map(c=>CN.stroke(c));const bad=t.filter((c,i)=>!st[i]);
-  if(bad.length){err.textContent=`「${bad.join('')}」无法识别笔画，请只输入简体汉字。`;return}
+  if(bad.length){err.textContent=T(`「${bad.join('')}」无法识别笔画，请只输入简体汉字。`,`Can't count strokes for "${bad.join('')}". Use simplified Chinese characters only.`);return}
   const sum=st.reduce((a,b)=>a+b,0),list=t.map((c,i)=>c+st[i]).join(' ');
-  if(t.length===1){up=st[0];lo=st[0]+h;mv=st[0]+h;how=`笔画：${list}。一字起卦，笔画为上卦（除8余${mod(up,8)}），加时数${h}为下卦（${lo}，除8余${mod(lo,8)}），动爻 ${lo}除6余${mod(lo,6)}。`}
-  else{const k=Math.floor(t.length/2),a=st.slice(0,k).reduce((x,y)=>x+y,0),b=sum-a;up=a;lo=b;mv=sum;how=`笔画：${list}。前${k}字共${a}画为上卦（除8余${mod(a,8)}），其余共${b}画为下卦（除8余${mod(b,8)}），总${sum}画除6余${mod(sum,6)}为动爻。`}
+  if(t.length===1){up=st[0];lo=st[0]+h;mvl=st[0]+h;how=T(`笔画：${list}。一字起卦，笔画为上卦（除8余${mod(up,8)}），加时数${h}为下卦（${lo}，除8余${mod(lo,8)}），动爻 ${lo}除6余${mod(lo,6)}。`,`Strokes: ${list}. With one character, its strokes give the upper trigram (leaves ${mod(up,8)} by 8); adding the hour ${h} gives the lower trigram (${lo}, leaves ${mod(lo,8)} by 8); ${lo} divided by 6 leaves ${mod(lo,6)} for the moving line.`)}
+  else{const k=Math.floor(t.length/2),a=st.slice(0,k).reduce((x,y)=>x+y,0),b=sum-a;up=a;lo=b;mvl=sum;how=T(`笔画：${list}。前${k}字共${a}画为上卦（除8余${mod(a,8)}），其余共${b}画为下卦（除8余${mod(b,8)}），总${sum}画除6余${mod(sum,6)}为动爻。`,`Strokes: ${list}. ${k>1?`The first ${k} characters total`:'The first character totals'} ${a} strokes for the upper trigram (leaves ${mod(a,8)} by 8); the rest total ${b} for the lower trigram (leaves ${mod(b,8)} by 8); all ${sum} strokes divided by 6 leave ${mod(sum,6)} for the moving line.`)}
  }
- const r=meihua(up,lo,mv);
+ const r=meihua(up,lo,mvl);
  $('#mhow').textContent=how;
  const B=hexName(r.ben[0],r.ben[1]),H=hexName(r.hu[0],r.hu[1]),V=hexName(r.bian[0],r.bian[1]);
- const tri=(u,l)=>`上${TRI[u][0]}下${TRI[l][0]}`;
- $('#hexes').innerHTML=`<div><div class="k">本卦</div>${hexSvg(r.lines,r.mv-1)}<div class="nm">${B.full}</div><div class="tr">${tri(r.ben[0],r.ben[1])} · 第${r.mv}爻动</div></div><div><div class="k">互卦</div>${hexSvg([...TRI[r.hu[1]][2],...TRI[r.hu[0]][2]],-1)}<div class="nm">${H.full}</div><div class="tr">${tri(r.hu[0],r.hu[1])}</div></div><div><div class="k">变卦</div>${hexSvg(r.bl,r.mv-1)}<div class="nm">${V.full}</div><div class="tr">${tri(r.bian[0],r.bian[1])}</div></div>`;
- const W=i=>WXN[TRI[i][3]],t1=tyRel(r.ti,r.yong),t2=tyRel(r.ti,r.yongB);
- $('#ty').innerHTML=`<div><h4>体用：${t1[0]} · ${t1[1]}</h4><p>体卦${TRI[r.ti][0]}（${W(r.ti)}）代表你自己，用卦${TRI[r.yong][0]}（${W(r.yong)}）代表所问之事。${TY[t1[0]]}</p></div><div><h4>后续走向：${t2[0]} · ${t2[1]}</h4><p>动爻变出的用卦为${TRI[r.yongB][0]}（${W(r.yongB)}）。${TY[t2[0]]}</p></div><div><h4>本卦 · ${B.full}</h4><p>${B.m}</p></div><div><h4>变卦 · ${V.full}</h4><p>${V.m}</p></div>`;
+ const trl=(u,l)=>T(`上${TRI[u][0]}下${TRI[l][0]}`,`${tri(u)} over ${tri(l)}`);
+ $('#hexes').innerHTML=`<div><div class="k">${T('本卦','Primary')}</div>${hexSvg(r.lines,r.mv-1)}<div class="nm">${B.full}</div><div class="tr">${trl(r.ben[0],r.ben[1])} · ${T(`第${r.mv}爻动`,`line ${r.mv} moving`)}</div></div><div><div class="k">${T('互卦','Nuclear')}</div>${hexSvg([...TRI[r.hu[1]][2],...TRI[r.hu[0]][2]],-1)}<div class="nm">${H.full}</div><div class="tr">${trl(r.hu[0],r.hu[1])}</div></div><div><div class="k">${T('变卦','Changed')}</div>${hexSvg(r.bl,r.mv-1)}<div class="nm">${V.full}</div><div class="tr">${trl(r.bian[0],r.bian[1])}</div></div>`;
+ const t1=tyRel(r.ti,r.yong),t2=tyRel(r.ti,r.yongB),te=k=>TY_EN[k];
+ $('#ty').innerHTML=EN()
+  ?`<div><h4>Body & use: ${te(t1[0])[0]} · ${te(t1[0])[1]}</h4><p>The body trigram ${tri(r.ti)} (${wx(r.ti)}) stands for you; the use trigram ${tri(r.yong)} (${wx(r.yong)}) stands for the matter. ${te(t1[0])[2]}</p></div><div><h4>What comes next: ${te(t2[0])[0]} · ${te(t2[0])[1]}</h4><p>The moving line turns the use trigram into ${tri(r.yongB)} (${wx(r.yongB)}). ${te(t2[0])[2]}</p></div><div><h4>Primary · ${B.full}</h4><p>${B.m}</p></div><div><h4>Changed · ${V.full}</h4><p>${V.m}</p></div>`
+  :`<div><h4>体用：${t1[0]} · ${t1[1]}</h4><p>体卦${TRI[r.ti][0]}（${wx(r.ti)}）代表你自己，用卦${TRI[r.yong][0]}（${wx(r.yong)}）代表所问之事。${TY[t1[0]]}</p></div><div><h4>后续走向：${t2[0]} · ${t2[1]}</h4><p>动爻变出的用卦为${TRI[r.yongB][0]}（${wx(r.yongB)}）。${TY[t2[0]]}</p></div><div><h4>本卦 · ${B.full}</h4><p>${B.m}</p></div><div><h4>变卦 · ${V.full}</h4><p>${V.m}</p></div>`;
 }
 
-$('#mm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('#mm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));inputs();if(L)mh()});
+$('#mm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('#mm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));inputs();mh()});
 et.addEventListener('change',calc);
 $('#enow').addEventListener('click',()=>{et.value=toVal(new Date());calc()});
+addEventListener('langchange',()=>{route(true);inputs();calc()});
 inputs();calc();
 }
 

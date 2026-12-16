@@ -6,7 +6,7 @@
 
 **中文** | [English](README.en.md)
 
-🔮 **在线使用：[abugccca.github.io/qiling-zhanxin](https://abugccca.github.io/qiling-zhanxin/)**
+🔮 **在线使用：[abugccca.github.io/qiling-zhanxin](https://abugccca.github.io/qiling-zhanxin/)** · 网站支持中英文一键切换
 
 </div>
 
@@ -128,6 +128,7 @@
 - **纯前端**：一个 `index.html` 包含全部样式和脚本，不需要服务器、数据库或构建工具。
 - **排盘全部用规则计算**：抽牌用浏览器的加密随机数（`crypto.getRandomValues`）；六壬和梅花按传统规则推算，结果可复现、可核对。
 - **隐私**：问题和抽牌记录只保存在你自己的浏览器里，不会上传到任何地方。
+- **中英双语**：右上角「EN / 中文」按钮一键切换全站文字，包括牌义、卦象和解读，已经抽好的牌不会丢失，下次打开会记住你的选择。在链接后加 `?lang=en` 或 `?lang=zh` 可以直接指定语言打开。
 - **响应式**：手机、平板、电脑都能用，牌阵会根据屏幕宽度自动缩放。
 
 ### 文件结构
