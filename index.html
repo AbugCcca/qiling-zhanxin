@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#151238;--bg2:#1e1a4b;--line:#3a3477;--ink:#eeebff;--mute:#b2aadf;--gold:#c4b0ff;--teal:#f2d48f;--ivory:#f1eeff;--serif:"Noto Serif SC","Songti SC","STSong",serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
@@ -783,7 +784,7 @@ function pick(btn){
  if(picks.length===sp.pos.length){done=true;$('#lfan').classList.add('lock');setTimeout(show,1100)}
 }
 function spreadGT(){
- if(done)return;done=true;$('#lgt').hidden=true;
+ if(done||sp.k!=='gt')return;done=true;$('#lgt').hidden=true;
  order.forEach((id,k)=>{picks.push(LN[id]);place(k,LN[id],120+k*35)});
  hint();setTimeout(show,120+36*35+800);
 }
